@@ -14,12 +14,6 @@
     if (template && (url.hash === "#briefing" || showScreen)) {
       documentBody.replaceChildren(template.content.cloneNode(true));
       if (!dialog.open) {
-        // Reload and Forward should restore the sheet underneath this document too.
-        if (!opener && history.state?.bridgeDocument?.fromResume) {
-          const resumeDialog = document.getElementById("resume");
-          if (!resumeDialog.open) resumeDialog.showModal();
-          opener = resumeDialog.querySelector(`[data-document="${CSS.escape(slug)}"]`);
-        }
         opener ??= document.activeElement === document.body ? null : document.activeElement;
         dialog.showModal();
       }
@@ -49,7 +43,7 @@
     url.searchParams.set("project", link.dataset.document);
     url.hash = link.hash || "briefing";
     const returnProject = document.querySelector('.planet-choice[aria-pressed="true"]').dataset.project;
-    const bridgeDocument = { returnProject, fromResume: !!link.closest("#resume") };
+    const bridgeDocument = { returnProject };
     history.pushState({ ...history.state, bridgeDocument }, "", url);
     event.preventDefault();
     opener = link;
