@@ -1,3 +1,7 @@
+{% macro detail_attributes(p) -%}
+{% if p.get('detail_template') %}data-planet-entry="{{ p.slug }}"{% else %}data-document="{{ p.slug }}" aria-haspopup="dialog"{% endif %}
+{%- endmacro %}
+
 {% macro project_title(p, root, tag='h2', heading_id=none) -%}
 <div class="project-title">
   {% if p.media.get('logo') %}
@@ -11,7 +15,7 @@
 {% if p.media.get('image') %}
 <figure class="service-figure"{% if full %} id="service-screen"{% endif %}>
   <a href="{% if full %}{{ root }}assets/projects/{{ p.slug }}/{{ p.media.image }}{% else %}{{ root }}projects/{{ p.slug }}/#service-screen{% endif %}" aria-label="{{ p.name }} 서비스 화면 크게 보기"
-     {% if not full %}data-document="{{ p.slug }}" aria-haspopup="dialog"{% endif %}>
+     {% if not full %}{{ detail_attributes(p) }}{% endif %}>
   <img src="{{ root }}assets/projects/{{ p.slug }}/{{ p.media.image }}" alt="{{ p.media.alt }}"
        width="{{ p.media.width }}" height="{{ p.media.height }}"{% if priority %} fetchpriority="high"{% else %} decoding="async"{% endif %}>
   </a>
@@ -39,22 +43,19 @@
 </span>
 <article class="briefing" id="brief-{{ p.slug }}" aria-labelledby="title-{{ p.slug }}">
   {{ project_title(p, root) }}
-  <div class="brief-copy">
-    <p class="brief-summary">{{ p.summary }}</p>
-    <dl class="brief-role"><dt>담당</dt><dd>{{ p.role }}</dd></dl>
-    <div class="brief-evidence">
-      {{ service_figure(p, root, priority=priority) }}
-      {% if p.get('metric') %}
-      <div class="brief-metric">
-        <p>{{ p.metric.get('brief_measure', p.metric.measure) }}</p>
-        <p class="brief-values"><span>{{ p.metric.before }}</span><span aria-hidden="true"> → </span><strong>{{ p.metric.after }}</strong></p>
-        <small>{{ p.metric.get('brief_conditions', p.metric.before_label ~ ' → ' ~ p.metric.after_label) }}</small>
-      </div>
-      {% else %}
-      <p class="brief-highlight">{{ p.get('brief_contribution', p.contribution) }}</p>
-      {% endif %}
-    </div>
+  <p class="brief-summary">{{ p.summary }}</p>
+  <div class="brief-preview">
+    {{ service_figure(p, root, priority=priority) }}
+    <dl class="brief-role">
+      <dt>담당</dt>
+      {% for role in p.role.split(' · ') %}<dd>{{ role }}</dd>{% endfor %}
+    </dl>
   </div>
-  <a class="detail-link" href="{{ root }}projects/{{ p.slug }}/" data-document="{{ p.slug }}" aria-haspopup="dialog">프로젝트 상세 보기</a>
+  <div class="brief-actions">
+    <a class="detail-link" href="{{ root }}projects/{{ p.slug }}/" {{ detail_attributes(p) }}>프로젝트 상세 보기</a>
+    {% if p.get('detail_template') %}
+    <a class="summary-link" href="{{ root }}?project={{ p.slug }}#briefing" data-document="{{ p.slug }}" aria-haspopup="dialog">간단 요약</a>
+    {% endif %}
+  </div>
 </article>
 {%- endmacro %}

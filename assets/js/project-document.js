@@ -10,7 +10,8 @@
     const url = new URL(location.href);
     const slug = url.searchParams.get("project");
     const template = document.getElementById("document-template-" + slug);
-    const showScreen = url.hash === "#service-screen";
+    const showScreen = url.hash === "#service-screen" &&
+      !choices.some(choice => choice.dataset.project === slug && choice.hasAttribute("data-entry-page"));
     if (template && (url.hash === "#briefing" || showScreen)) {
       documentBody.replaceChildren(template.content.cloneNode(true));
       if (!dialog.open) {
