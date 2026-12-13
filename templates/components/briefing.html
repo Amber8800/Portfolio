@@ -27,11 +27,16 @@
 {% macro comparison(metric) -%}
 <section class="comparison" aria-label="{{ metric.label }}">
   <h3>{{ metric.label }}</h3>
-  <p class="measure">{{ metric.measure }}</p>
-  <dl class="metric-pair">
-    <div><dt>{{ metric.before_label }}</dt><dd>{{ metric.before }}</dd></div>
-    <div><dt>{{ metric.after_label }}</dt><dd>{{ metric.after }}</dd></div>
-  </dl>
+  <table class="metric-table">
+    <thead>
+      <tr><th scope="col">항목</th><th scope="col">{{ metric.before_label }}</th><th scope="col">{{ metric.after_label }}</th></tr>
+    </thead>
+    <tbody>
+      {% for row in metric.rows %}
+      <tr><th scope="row">{{ row.label }}</th><td>{{ row.before }}</td><td>{{ row.after }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
   <p class="metric-context">{{ metric.context }}</p>
 </section>
 {%- endmacro %}
