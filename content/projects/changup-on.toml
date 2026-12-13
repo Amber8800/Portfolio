@@ -1,9 +1,9 @@
 order = 2
 orbit = { radius = 0.98, focus_zoom = 1.04 }
 name = "창업ON"
+detail_template = "projects/changup-on.html"
 summary = "창업자를 위한 정책·세무 AI"
 role = "챗봇 검색 · 사업계획서 작성 서비스 · AWS 인프라"
-brief_contribution = "세무 챗봇의 반복 검색 개선 · 62턴 평가 평균 응답 시간 29.6% 단축"
 contribution = """
 LangGraph로 챗봇을 설계해 정책·공고·세금 질문을 분류하고, 세금 질문은 계산이 필요한지에 따라 처리 경로를 나눴습니다. 정책·법령 문서를 DB에 적재하고 특수문자를 정리한 뒤 임베딩을 pgvector에 저장했습니다. 의미 기반 검색(Dense)과 키워드 검색(BM25)의 순위를 RRF로 결합하고, Cohere Rerank로 근거 문서의 순서를 다시 정했습니다.
 

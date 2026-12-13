@@ -19,6 +19,7 @@
   --amber: #efb961;
   --line: #404957;
   --focus: #c4e2ff;
+  --warp-flash: #fcfdff;
   font-family: Barlow, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   font-weight: 500;
   background: #090d15;
@@ -54,8 +55,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 .identity span { padding-left: clamp(13px, 1.6vw, 26px); border-left: 1px solid #a1a3ab; }
 .header-links { gap: clamp(16px, 2.1vw, 34px); font-size: clamp(1rem, 1.32vw, 1.38rem); }
 .header-links a { text-decoration: none; padding-block: .45rem; }
-.header-links a + a { position: relative; padding-left: clamp(17px, 2.1vw, 34px); }
-.header-links a + a::before { content: ""; position: absolute; left: 0; top: 19%; bottom: 19%; width: 1px; background: #9397a1; }
 .header-links a:hover, .identity:hover strong { color: var(--amber); }
 
 .project-title { display: flex; align-items: center; gap: .72rem; }
@@ -73,18 +72,17 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .service-figure img { display: block; width: 100%; height: auto; }
 .service-figure figcaption, .metric-context { margin-top: .45rem; color: var(--muted); font-size: .8rem; line-height: 1.45; }
-.comparison h3, .brief-highlight h3 { font-size: clamp(1rem, 1.34vw, 1.38rem); letter-spacing: -.035em; }
-.measure { margin-top: .25rem; color: var(--soft); font-size: .93rem; }
-.metric-pair { display: flex; align-items: baseline; gap: clamp(10px, 1.45vw, 25px); margin-top: .35rem; }
-.metric-pair div { display: flex; flex-direction: column-reverse; }
-.metric-pair div + div { position: relative; padding-left: clamp(18px, 2.3vw, 38px); }
-.metric-pair div + div::before {
-  content: ""; position: absolute; top: .9em; left: 0; width: clamp(11px, 1.3vw, 23px); height: 7px;
-  background: var(--muted); clip-path: polygon(0 40%, 74% 40%, 69% 0, 100% 50%, 69% 100%, 74% 60%, 0 60%);
+.comparison h3 { font-size: clamp(1rem, 1.34vw, 1.38rem); letter-spacing: -.035em; }
+.metric-table {
+  width: 100%; margin-top: .55rem; border-collapse: collapse;
+  font-size: clamp(.84rem, 1.1vw, .98rem); font-variant-numeric: tabular-nums;
 }
-.metric-pair dd { font-size: clamp(1.6rem, 2.4vw, 2.65rem); line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
-.metric-pair dt { color: var(--muted); font-size: .78rem; margin-top: .25rem; }
-.metric-pair div + div dd { color: var(--amber); }
+.metric-table :is(th, td) { padding: .52rem .25rem; border-bottom: 1px solid var(--line); text-align: right; }
+.metric-table tr > :first-child { padding-left: 0; text-align: left; }
+.metric-table tr > :last-child { padding-right: 0; }
+.metric-table thead { color: var(--muted); font-size: .8rem; }
+.metric-table td { white-space: nowrap; color: var(--soft); }
+.metric-table td:last-child { color: var(--amber); font-weight: 700; }
 
 .site-footer { position: relative; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 5.8% 1rem; }
 .credits { position: relative; z-index: 3; color: #c2cad5; font-size: .8rem; }
@@ -99,33 +97,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .credits a:hover { color: var(--amber); }
 
 html:has(dialog[open]) { overflow: hidden; }
-.resume-dialog {
-  width: min(590px, calc(100vw - 32px)); max-height: min(88svh, 870px); padding: 0; margin: auto;
-  color: var(--ink); background: #131923; border: 1px solid #76808d; box-shadow: 0 24px 85px #0009;
-  overflow-y: auto; overscroll-behavior: contain;
-}
-.resume-dialog::backdrop { background: rgb(3 6 12 / 80%); }
-/* The header link also opens a readable in-page sheet without scripting. */
-.resume-dialog:target:not([open]) { display: block; position: fixed; inset: 0; z-index: 9; }
-.resume-inner { padding: clamp(22px, 3.1vw, 44px); }
-.resume-bar, .resume-identity { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.resume-bar { padding-bottom: .85rem; border-bottom: 1px solid var(--line); }
-.resume-bar h2 { font-size: 1.08rem; color: var(--amber); }
-.close-control { padding: .4rem .65rem; color: var(--soft); font-size: .9rem; text-decoration: none; border: 1px solid #5d6776; }
-.close-control:hover { color: var(--ink); border-color: var(--ink); }
-.resume-identity { justify-content: flex-start; flex-wrap: wrap; margin: 1.4rem 0 .65rem; }
-.resume-identity h3 { font-size: 2.3rem; letter-spacing: -.08em; }
-.resume-intro, .skills, .experience-list { line-height: 1.63; }
-.resume-intro, .skills dd { color: var(--soft); }
-.resume-section { margin: 1.35rem 0; }
-.resume-section > h3, .case-evidence > :is(h2, h3) { margin-bottom: .55rem; font-size: 1.07rem; }
-.experience-list { border-top: 1px solid var(--line); }
-.experience-list li { border-bottom: 1px solid var(--line); }
-.experience-list a { display: flex; align-items: baseline; justify-content: space-between; gap: .7rem; padding: .68rem 0; text-decoration: none; }
-.experience-list a:hover strong { color: var(--amber); text-decoration: underline; }
-.experience-list span { color: var(--soft); font-size: .9rem; }
-.skills > div { display: grid; grid-template-columns: 7.2rem 1fr; gap: .6rem; padding: .3rem 0; }
-.text-link { color: var(--amber); }
+.case-evidence > :is(h2, h3) { margin-bottom: .55rem; font-size: 1.07rem; }
 
 .project-page .site-shell {
   background: linear-gradient(180deg, #0a0e18a6, #0c1019 27rem), url("../bridge/deep-space.webp") center 18% / 100% auto no-repeat, #0c1019;
@@ -275,8 +247,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .identity strong { font-size: 1.3rem; }
   .identity span { border: 0; padding: 0; font-size: .73rem; }
   .header-links { gap: 14px; }
-  .header-links a + a { padding-left: 14px; }
-  .resume-identity { gap: .55rem; }
   .experience-list a { align-items: flex-start; flex-direction: column; gap: 0; }
   .skills > div { grid-template-columns: 1fr; gap: 0; padding: .4rem 0; }
 }
