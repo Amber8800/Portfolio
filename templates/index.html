@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "components/briefing.html" import briefing %}
+{% from "components/briefing.html" import briefing, detail_attributes %}
 {% from "components/project-document.html" import project_document %}
 {# Centre and footprint on frame.webp (percent), then ignition delay in milliseconds. #}
 {% set console_lamps = [
@@ -29,6 +29,7 @@
   <script src="{{ root }}{{ assets['js/boot.js'] }}"></script>
   <script defer src="{{ root }}{{ assets['js/bridge.js'] }}"></script>
   <script defer src="{{ root }}{{ assets['js/project-document.js'] }}"></script>
+  <script defer src="{{ root }}{{ assets['js/planet-entry.js'] }}"></script>
   <script defer src="{{ root }}{{ assets['js/scene-motion.js'] }}"></script>
 {% endblock %}
 {% block environment %}
@@ -41,6 +42,7 @@
       <i style="--size:{{ size }}px;--bearing:{{ (i * 137.5 + 11) % 360 }}deg;--period:{{ period }}s;--delay:-{{ ((i * 19 % 31) / 31 * period) | round(3) }}s"></i>
       {% endfor %}
     </div>
+    <canvas class="entry-portal"></canvas>
     <div class="window-shutter"></div>
   </div>
   <div class="bridge-frame" aria-hidden="true">{{ lamps(overhead_lamps) }}</div>
@@ -62,7 +64,7 @@
       </div>
       <h1 id="selector-title" class="map-heading">프로젝트 선택</h1>
       <div class="map-actions">
-        <a class="flight-shortcut" href="{{ root }}projects/{{ projects[0].slug }}/" data-document="{{ projects[0].slug }}" aria-haspopup="dialog">{{ projects[0].name }} 상세 바로가기</a>
+        <a class="flight-shortcut" href="{{ root }}projects/{{ projects[0].slug }}/" {{ detail_attributes(projects[0]) }}>{{ projects[0].name }} 상세 바로가기</a>
         <button type="button" class="boot-skip">연출 건너뛰기</button>
         <button type="button" class="motion-toggle" hidden>모션 멈춤</button>
       </div>
@@ -100,4 +102,9 @@
   {% for p in projects %}
   <template id="document-template-{{ p.slug }}">{{ project_document(p, root, in_dialog=true) }}</template>
   {% endfor %}
+  <dialog class="planet-entry" id="planet-entry" aria-labelledby="planet-entry-status">
+    <div class="entry-flash" aria-hidden="true"></div>
+    <button type="button" class="entry-return" autofocus><span aria-hidden="true">←</span> 함교로 돌아가기</button>
+    <p id="planet-entry-status" class="sr-only">프로젝트로 이동 중</p>
+  </dialog>
 {% endblock %}

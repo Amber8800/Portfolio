@@ -115,7 +115,6 @@
     animation: boot-hud-on 210ms ease-out var(--hud-delay, 0ms) both;
   }
   .boot-briefing .header-links a { --hud-delay: 70ms; }
-  .boot-briefing .header-links a + a { --hud-delay: 140ms; }
   .boot-briefing .map-heading { --hud-delay: 150ms; }
   .boot-briefing :is(.project-index button, .planet-choice) { --hud-delay: 240ms; }
   .boot-briefing :is(.project-index button, .planet-choice):nth-of-type(2) { --hud-delay: 330ms; }

@@ -1,14 +1,24 @@
 order = 1
 orbit = { radius = 1.20, focus_zoom = 0.91 }
 name = "VISHUE"
+detail_template = "projects/vishue.html"
 stage = "최종 프로젝트"
-summary = "피부 분석 및 화장품 추천 서비스"
-role = "피부 모델 학습 · 기기 내 추론"
-contribution = "피부 이미지를 분류하는 모델을 학습하고, ONNX로 변환해 기기에서 분석 결과를 받아볼 수 있도록 구현했습니다."
-problem = "피부 상태를 측정해 제품 추천에 쓰려면 얼굴 사진을 다뤄야 합니다. 팀은 사용자의 사진을 기기에 보관하면서 모공·색소침착·주름과 피부 타입을 분석하는 방식을 택했습니다."
-decision = "같은 데이터 분할에서 손실 함수와 최적화 방법을 비교했습니다. 드문 등급의 표본 수를 고려해 클래스 가중치를 조정하고, 실제 앱에서는 미세 등급 대신 양호·유의 판정으로 결과를 전달합니다."
-result = "사람 단위로 나눈 동일한 테스트 분할(138명, 관심 영역 822개)에서 모공 유의 등급(3–5등급)의 재현율을 비교했습니다. 고정 전처리를 제거하면 56.33%, Unsharp 75%와 대비 보정을 적용하면 61.39%였습니다. 전체 Macro-F1은 각각 0.6575와 0.6459였고, 4·5등급 놓침률은 두 조건 모두 32.08%였습니다."
-stack = ["PyTorch", "MobileNetV3", "ONNX Runtime"]
+summary = "피부 분석부터 화장품 추천과 AR 시착까지"
+role = "APM · ML Engineer"
+problem = "색조 화장품은 직접 발라 봐야 내 얼굴에 어울리는지 알기 쉽지만, 매장을 방문해야 하는 제약이 있었습니다. VISHUE는 시간과 장소에 구애받지 않고 앱에서 원하는 색을 시착하고, 피부 고민에 맞는 제품도 추천받을 수 있도록 기획한 K-뷰티 서비스입니다."
+contribution = """
+APM과 ML 엔지니어로 피부 분석 모델과 AR 색상 추천을 맡았습니다. 공개 피부 이미지로 모공·주름·색소침착을 예측하는 모델을 학습하고, 얼굴 사진은 스마트폰에 둔 채 분석 결과를 제품 추천에 연결했습니다.
+
+AR은 규칙 기반 추천으로 시작했습니다. 사용자가 실제로 본 색상과 장바구니에 담은 기록을 연결해 추천 모델의 학습 데이터로 쓰는 파이프라인을 구축했고, MLflow에서 모델과 실험 결과를 저장하고 조회하는 흐름을 검증했습니다. 음성으로 색상을 찾거나 시착할 때는 앱의 현재 착용 상태가 이어지도록 음성 제어와 화면을 연결했습니다."""
+decision = """
+얼굴을 스마트폰에서 분석할 수 있도록 MobileNetV3-Large를 선택했습니다. 모공 모델의 파라미터 수는 ResNet-50의 2,351만 개에서 420만 개로 약 82% 줄었습니다. 상품 추천에 관리가 필요한 항목을 전달하기 위해 기존 0~5등급을 양호(0~2등급)와 유의(3~5등급)로 나눠 학습했습니다.
+
+실험마다 무엇을 확인하고 결과로 어떤 결정을 내릴지 먼저 정했습니다. 최종 학습법 비교에서는 두 모델에 같은 MobileNetV3-Large와 스마트폰 이미지, 인물 단위 분할, 양호·유의 정답을 사용했습니다. 연구 설정 기반 모델에는 클래스 균형 Focal Loss와 Adam을, VISHUE v4.1에는 빈도 가중 BCE와 AdamW + SAM을 적용했습니다."""
+result = """
+같은 스마트폰 시험셋에서 실제 유의 영역을 찾아낸 비율인 재현율은 모공 56.33% → 61.39%, 주름 83.30% → 88.53%, 색소침착 79.37% → 84.66%로 올랐습니다. 양호한 영역을 유의로 잘못 표시한 건수도 늘었습니다. 색소침착에서는 131개에서 164개로 늘었고, Macro-F1은 80.87%에서 80.30%로 소폭 낮아졌습니다.
+
+AR 시착의 자연스러움도 반복해서 평가할 수 있도록 PM과 기준을 논의했습니다. 사람이 공통 평가표로 먼저 채점한 사례를 시각언어모델(VLM)에 예시로 제공해, 새 시착 이미지도 같은 기준으로 평가하는 방법을 제안했습니다."""
+stack = ["PyTorch", "MobileNetV3", "ONNX Runtime", "CatBoost", "MLflow"]
 
 [media]
 image = "screen.webp"
@@ -21,20 +31,16 @@ logo = "logo.webp"
 logo_source = "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-FINAL-2TEAM/blob/9e8999dd5a3f2622c54d1787a776d4990bbcf9d0/assets/images/android-icon-foreground.png"
 
 [metric]
-label = "모공 전처리 비교"
-measure = "유의 등급 재현율"
-brief_measure = "모공 유의 등급 재현율"
-brief_conditions = "고정 전처리 제외 → 적용"
-before = "56.33%"
-after = "61.39%"
-before_label = "고정 전처리 제외"
-after_label = "고정 전처리 적용"
-context = "동일 테스트 분할 · 138명 · 822개 피부 영역"
+label = "피부 항목별 유의 재현율"
+before_label = "연구 설정 기반"
+after_label = "VISHUE v4.1"
+context = "동일 스마트폰 시험셋 · 항목별 동일 인물 분할"
+rows = [
+  { label = "모공", before = "56.33%", after = "61.39%" },
+  { label = "주름", before = "83.30%", after = "88.53%" },
+  { label = "색소침착", before = "79.37%", after = "84.66%" },
+]
 
 [[links]]
 label = "팀 저장소"
 url = "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-FINAL-2TEAM"
-
-[[links]]
-label = "전처리 비교 실험 원문"
-url = "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-FINAL-2TEAM/blob/9e8999dd5a3f2622c54d1787a776d4990bbcf9d0/reports/skin-analysis/skin-binary-bundle-20261101/reports/pore/report.md#최종-test-비교"

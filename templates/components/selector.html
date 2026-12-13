@@ -6,6 +6,7 @@
     <button class="planet-choice" type="submit"
             formaction="{{ root }}projects/{{ p.slug }}/" formmethod="get"
             data-project="{{ p.slug }}" data-camera-distance="{{ p.camera_distance }}"
+            {% if p.get('detail_template') %}data-entry-page{% endif %}
             aria-pressed="{{ 'true' if loop.first else 'false' }}"
             aria-controls="project-briefing" aria-label="{{ p.name }}, {{ p.summary }}"
             style="--base:{{ p.angle }}deg;--radius:{{ p.orbit.radius }};--initial-x:{{ p.x }}%;--initial-y:{{ p.y }}%;--initial-scale:{{ p.scale }}">

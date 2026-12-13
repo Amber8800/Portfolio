@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% set repo = project.links[-1].url %}
+
+{% block title %}{{ project.name }} · {{ profile.name }} 기술 포트폴리오{% endblock %}
+{% block description %}{{ project.summary }} · {{ project.role }}{% endblock %}
+{% block body_class %}case-page {{ project.slug }}-page{% endblock %}
+{% block color_scheme %}light{% endblock %}
+{% block theme_color %}#f5f2e9{% endblock %}
+{% block head %}
+  <script>
+    (() => {
+      const marker = "#warp-arrival/";
+      if (!location.hash.startsWith(marker)) return;
+      const url = new URL(location.href);
+      url.hash = url.hash.slice(marker.length);
+      history.replaceState(history.state, "", url);
+      document.documentElement.classList.add("warp-arrival");
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ root }}{{ assets['css/case-reader.css'] }}">
+  <script defer src="{{ root }}{{ assets['js/bridge-return.js'] }}"></script>
+  <script defer src="{{ root }}{{ assets['js/case-pagination.js'] }}"></script>
+{% endblock %}
+
+{% block header %}
+<header class="case-nav">
+  <div class="case-width">
+    <a class="case-return" href="{{ root }}?project={{ project.slug }}"><span aria-hidden="true">←</span> 함교로 돌아가기</a>
+    <nav class="case-top-links" aria-label="포트폴리오 탐색">
+      <a href="#overview">목차</a>
+      <a class="case-repo" href="{{ repo }}">팀 저장소 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<main id="main" class="case-reader" tabindex="-1">
+  <article aria-label="{{ project.name }} 기술 포트폴리오">
+    {% block pages %}{% endblock %}
+  </article>
+</main>
+{% endblock %}
+
+{% block footer %}
+<footer class="case-footer" hidden>
+  <nav class="case-width case-pagination" aria-label="페이지 넘기기">
+    <button type="button" data-previous aria-label="이전 페이지"><span aria-hidden="true">←</span> 이전</button>
+    <p class="case-page-number" role="status"></p>
+    <button type="button" data-next aria-label="다음 페이지">다음 <span aria-hidden="true">→</span></button>
+  </nav>
+</footer>
+{% endblock %}

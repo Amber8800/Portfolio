@@ -197,7 +197,7 @@
 .star-chart {
   --unit: clamp(134px, min(18.8vw, 39cqh), 294px);
   --hud-pin: 46; --hud-title-height: 2.9rem;
-  --hud-width: clamp(244px, 23cqw, 322px);
+  --hud-width: clamp(266px, 25cqw, 350px);
   --hud-left: max(3.1cqw, calc(31cqw - var(--hud-width)));
   /* A definite flex basis makes the chart height available to the connector's cqh units. */
   position: relative; isolation: isolate; flex: 1 0 clamp(330px, 53svh, 405px); container-type: size;
@@ -483,7 +483,7 @@
 }
 .briefing::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -.55rem -1rem -.8rem -.8rem;
-  background: linear-gradient(90deg, #08141ee8, #0a1823cd 70%, transparent);
+  background: linear-gradient(90deg, transparent, #07131ef0 6%, #081623eb 89%, transparent);
   mask-image: linear-gradient(0deg, transparent, #000 15%, #000 84%, transparent);
 }
 .briefing a { pointer-events: auto; }
@@ -497,49 +497,65 @@
 }
 .briefing .project-title h2 { font-size: clamp(1.72rem, 2.47vw, 2.75rem); }
 .briefing .project-mark { width: 22px; height: 22px; border-radius: 3px; }
-.brief-summary { margin: .63rem var(--brief-pad) 0; font-size: clamp(.98rem, 1.26vw, 1.27rem); font-weight: 700; line-height: 1.37; letter-spacing: -.045em; }
-.briefing .brief-role { margin: .21rem var(--brief-pad) 0; font-size: .9rem; gap: .48rem; line-height: 1.55; }
-.brief-evidence {
-  display: flex; gap: .62rem; align-items: center;
-  margin: .75rem var(--brief-pad) 0;
+.brief-summary {
+  margin: .72rem var(--brief-pad) 0; font-size: clamp(1rem, 1.24vw, 1.25rem);
+  line-height: 1.42; font-weight: 700; letter-spacing: -.035em; text-wrap: balance;
 }
-.brief-evidence .service-figure { flex: 0 0 40%; }
-.brief-evidence .service-figure a { display: block; }
-.brief-evidence .service-figure img {
-  height: auto; aspect-ratio: 1.35; object-fit: contain; border: 1px solid #74809499;
-  border-radius: 2px; background: #151b26;
+.brief-preview {
+  display: flex; gap: clamp(.7rem, 1vw, 1rem); align-items: center;
+  margin: .88rem var(--brief-pad) 0;
 }
-.brief-evidence .service-figure figcaption {
+.brief-preview .service-figure { flex: 0 1 40%; min-width: 0; }
+.brief-preview .service-figure a {
+  display: block; padding: 3px; background: #0c1a28; border: 1px solid #829bae80; border-radius: 5px;
+}
+.brief-preview .service-figure a:hover { border-color: #b3deeb; }
+.brief-preview .service-figure img { border-radius: 2px; }
+.brief-preview .service-figure figcaption {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
-.brief-metric, .brief-highlight { font-size: .81rem; color: #e0e6ef; line-height: 1.5; }
-.brief-metric .brief-values { margin: .1rem 0; font-size: clamp(.93rem, 1.22vw, 1.32rem); font-variant-numeric: tabular-nums; white-space: nowrap; color: #e7ebf1; }
-.brief-values strong { color: #f1bf79; }
-.brief-metric small { display: block; font-size: .73rem; color: #c2cbd7; }
-.detail-link {
-  display: inline-flex; gap: .7rem; align-items: center; min-height: 37px;
-  margin: .64rem var(--brief-pad) .62rem; padding: .34rem .7rem; border: 1px solid #cb9f61b3; border-radius: 2px;
-  color: #f4ce93; background: #382c1d91; font-size: .92rem; font-weight: 700; text-decoration: none;
+.brief-preview .brief-role {
+  display: block; flex: none; max-width: 62%;
+  font-size: clamp(.88rem, 1.09vw, 1rem); line-height: 1.48; letter-spacing: -.018em;
+}
+.brief-preview .brief-role dt {
+  color: #9ecedc; font-size: .86em; font-weight: 700; letter-spacing: .065em; margin-bottom: .16rem;
+}
+.brief-preview .brief-role dd { color: #f0f4fa; }
+.brief-actions {
+  display: flex; gap: .55rem; margin: 1rem var(--brief-pad) .62rem;
+}
+.brief-actions a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 39px;
+  padding: .38rem .45rem; border: 1px solid; border-radius: 4px;
+  font-size: clamp(.88rem, 1.07vw, 1rem); font-weight: 700; text-decoration: none; letter-spacing: -.02em;
+}
+.brief-actions .summary-link {
+  flex: 1 0 auto; color: #d4e6ef; border-color: #82a4b78c; background: #102634bb;
+}
+.brief-actions .summary-link:hover { background: #bae1ee; color: #102634; text-shadow: none; }
+.brief-actions .detail-link {
+  flex: 2 0 auto; gap: .58rem; border-color: #d6a65fca; color: #ffda9e; background: #412e19bd;
 }
 .detail-link::after { content: ""; width: .38rem; height: .38rem; border-top: 1.5px solid; border-right: 1.5px solid; transform: rotate(45deg); }
-.detail-link:hover { color: #20170e; background: #e8b977; text-shadow: none; }
+.brief-actions .detail-link:hover { color: #20170e; background: #e8b977; text-shadow: none; }
 .static-projects { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; padding: 1.25rem 0; }
 .static-projects a { padding: .6rem .9rem; background: #121824ec; }
 
 @keyframes brief-trace { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.brief-arrival :is(.service-figure, .detail-link) { transition: none; }
+.brief-arrival :is(.service-figure, .brief-actions) { transition: none; }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   .scene-playing .brief-arrival[aria-busy="true"] .hud-stroke { animation: brief-trace var(--leader-duration) ease-in both; }
   .scene-playing .brief-arrival[aria-busy="true"] .hud-rule { animation: brief-trace 360ms ease-out var(--leader-duration) both; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .scene-playing ::highlight(brief-unwritten) { color: transparent; text-shadow: none; }
-  .scene-playing .brief-arrival :is(.service-figure, .detail-link) {
+  .scene-playing .brief-arrival :is(.service-figure, .brief-actions) {
     transition: opacity 260ms ease-out;
     /* Light up, dip once, then settle at full brightness. */
     transition-timing-function: linear(0, .92 20% 40%, .32 42% 60%, 1 82% 100%);
   }
-  .scene-playing .brief-arrival.media-pending :is(.service-figure, .detail-link) {
+  .scene-playing .brief-arrival.media-pending :is(.service-figure, .brief-actions) {
     visibility: hidden; opacity: 0; transition: none;
   }
 }
@@ -550,14 +566,11 @@
     .briefing .project-title h2 { font-size: clamp(1.45rem, 2.1vw, 1.95rem); }
     .briefing .project-mark { width: 18px; height: 18px; }
     .brief-summary { margin-top: .22rem; font-size: clamp(.98rem, 1.15vw, 1.08rem); line-height: 1.25; }
-    .briefing .brief-role { margin-top: .12rem; font-size: .83rem; line-height: 1.4; }
-    .brief-evidence { margin-top: .36rem; gap: .55rem; }
-    .brief-evidence .service-figure { flex-basis: clamp(61px, 6.3cqw, 82px); }
-    .brief-evidence .service-figure img { aspect-ratio: 1.5; }
-    .brief-metric, .brief-highlight { line-height: 1.35; }
-    .brief-metric .brief-values { font-size: 1.06rem; line-height: 1.15; margin: .08rem 0; }
-    .brief-metric small { font-size: .72rem; line-height: 1.35; }
-    .detail-link { min-height: 34px; margin: .32rem var(--brief-pad) 0; padding: .27rem .65rem; font-size: .9rem; }
+    .brief-preview { margin-top: .45rem; gap: .65rem; }
+    .brief-preview .brief-role { font-size: .87rem; line-height: 1.35; }
+    .brief-preview .service-figure { flex-basis: clamp(78px, 8cqw, 98px); }
+    .brief-actions { margin: .55rem var(--brief-pad) 0; }
+    .brief-actions a { min-height: 34px; padding-block: .27rem; font-size: .88rem; }
   }
 }
 
@@ -598,15 +611,11 @@
   .briefing .project-title h2 { font-size: 2.05rem; }
   .briefing .project-title::after { display: none; }
   .brief-summary { margin: .75rem 0 0; font-size: 1.17rem; }
-  .briefing .brief-role { margin: .3rem 0 0; font-size: .95rem; }
-  .brief-evidence { display: grid; gap: .65rem; margin: .85rem 0 0; padding-top: .8rem; border-top: 1px solid #71809454; }
-  .brief-evidence .service-figure img { aspect-ratio: auto; height: auto; max-height: 225px; }
-  .brief-evidence .service-figure figcaption {
-    position: static; width: auto; height: auto; clip-path: none; white-space: normal;
-  }
-  .brief-highlight, .brief-metric { font-size: .9rem; }
-  .brief-metric .brief-values { font-size: 1.35rem; }
-  .detail-link { min-height: 44px; margin: .9rem 0 0; }
+  .brief-preview { margin: 1rem 0 0; gap: clamp(.7rem, 3.5vw, 1.4rem); }
+  .brief-preview .service-figure { flex-basis: min(41%, 210px); }
+  .brief-preview .brief-role { font-size: clamp(.88rem, 3.85vw, 1rem); }
+  .brief-actions { margin: 1.1rem 0 0; }
+  .brief-actions a { min-height: 44px; font-size: .94rem; }
   .bridge-home .site-footer { min-height: 50px; margin-top: auto; }
 }
 @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
@@ -619,4 +628,53 @@
 @media (prefers-reduced-motion: reduce) {
   [data-camera] { transition: none; }
   .starlight { display: none; }
+}
+
+.warp-flight { --entry-time: 1460ms; }
+.warp-flight :is(.star-chart, .console-light) {
+  animation: hologram-off 220ms ease-out both;
+}
+@keyframes hologram-off {
+  0%, 22% { opacity: 1; }
+  50% { opacity: .28; }
+  to { opacity: 0; }
+}
+
+.entry-portal { display: none; position: absolute; left: 0; width: 100%; height: 100vh; }
+.warp-flight .entry-portal { display: block; }
+/* The sky contracts before launch. The physical canopy stays on its own plane. */
+.warp-flight .space-window::before, .warp-flight .starlight {
+  transform-origin: 50% 44%;
+  animation: sky-fold var(--entry-time) ease-in-out both;
+}
+@keyframes sky-fold {
+  0%, 16% { transform: none; opacity: 1; }
+  58% { transform: scale(.92) rotate(-1deg); opacity: .52; animation-timing-function: ease-in; }
+  87%, 100% { transform: scale(1.62) rotate(2deg); opacity: 0; }
+}
+
+.planet-entry {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden; isolation: isolate;
+  color: var(--ink); background: transparent;
+}
+.planet-entry::backdrop { background: transparent; }
+.entry-flash {
+  position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none;
+  background: var(--warp-flash); animation: entry-handoff var(--entry-time) linear both;
+}
+.entry-return {
+  position: absolute; color: #eef4ff; background: #121827ed; border: 1px solid #aebfde82;
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .9rem;
+  bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; border-radius: 6px;
+}
+.entry-return:hover { background: #24334a; border-color: #c5d8fc; }
+@keyframes entry-handoff {
+  0%, 80% { opacity: 0; }
+  86% { opacity: .25; }
+  94%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .planet-entry .entry-flash, .warp-flight .space-window::before,
+  .warp-flight :is(.starlight, .star-chart, .console-light) { animation: none; }
 }

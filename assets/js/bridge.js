@@ -154,8 +154,13 @@ async function selectProject(choice, announce = true) {
   briefingHost.classList.remove("brief-arrival");
   briefingHost.setAttribute("aria-busy", "true");
   briefingHost.replaceChildren(nextBriefing);
-  flightShortcut.href = choice.formAction;
-  flightShortcut.dataset.document = choice.dataset.project;
+  const detail = briefingHost.querySelector(".detail-link");
+  flightShortcut.href = detail.href;
+  for (const attribute of ["data-document", "data-planet-entry", "aria-haspopup"]) {
+    const value = detail.getAttribute(attribute);
+    if (value === null) flightShortcut.removeAttribute(attribute);
+    else flightShortcut.setAttribute(attribute, value);
+  }
   flightShortcut.textContent = name + " 상세 바로가기";
   if (announce) status.textContent = name + " 프로젝트 선택";
 
@@ -179,8 +184,9 @@ map.addEventListener("submit", (event) => {
   selectProject(choice);
 });
 
-// A reloaded document keeps the original planet beneath it. Shared links start at their own planet.
-const initialSlug = history.state?.bridgeDocument?.returnProject ?? new URLSearchParams(location.search).get("project");
+// Restore the selection when history returns to the bridge after reading.
+const initialSlug = history.state?.bridgeDocument?.returnProject ?? history.state?.bridgeProject ??
+  new URLSearchParams(location.search).get("project");
 const initial = choices.find((button) => button.dataset.project === initialSlug);
 if (initial) selectProject(initial, false);
 document.addEventListener("visibilitychange", () => {
