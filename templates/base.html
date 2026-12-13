@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b101a">
+  <meta name="color-scheme" content="{% block color_scheme %}dark{% endblock %}">
+  <meta name="theme-color" content="{% block theme_color %}#0b101a{% endblock %}">
   <meta name="description" content="{% block description %}황호순의 ML·AI 엔지니어 포트폴리오. VISHUE, 창업ON, 두잎에서 맡은 역할과 구현 결과를 살펴보세요.{% endblock %}">
   <title>{% block title %}황호순 · ML / AI Engineer{% endblock %}</title>
   <link rel="icon" href="data:,">
@@ -15,9 +15,9 @@
   <a class="skip-link" href="#main">본문으로 이동</a>
   <div class="site-shell"{% block shell_attributes %}{% endblock %}>
     {% block environment %}{% endblock %}
-    {% include "components/header.html" %}
+    {% block header %}{% include "components/header.html" %}{% endblock %}
     {% block content %}{% endblock %}
-    {% include "components/credits.html" %}
+    {% block footer %}{% include "components/credits.html" %}{% endblock %}
   </div>
   {% block dialogs %}{% endblock %}
 </body>

@@ -1,6 +1,7 @@
 order = 3
 orbit = { radius = 0.73, focus_zoom = 1.19 }
 name = "두잎"
+detail_template = "projects/duip.html"
 stage = "2차 프로젝트"
 summary = "정기 후원자 이탈 예측 서비스"
 role = "팀 PM · 예측 모델 학습"

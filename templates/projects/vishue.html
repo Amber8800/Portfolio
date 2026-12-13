@@ -1,0 +1,371 @@
+{% extends "case-reader.html" %}
+{% from "components/case.html" import sources %}
+
+{% macro phone(file, alt, caption, height=1333, lazy=false) -%}
+<figure class="case-phone">
+  <img src="{{ root }}assets/projects/{{ project.slug }}/{{ file }}.webp" width="600" height="{{ height }}"
+       alt="{{ alt }}" {% if lazy %}loading="lazy"{% endif %} decoding="async">
+  <figcaption>{{ caption }}</figcaption>
+</figure>
+{%- endmacro %}
+
+{% macro attribution(team, contribution) -%}
+<dl class="case-attribution">
+  <div><dt>팀 기반</dt><dd>{{ team }}</dd></div>
+  <div><dt>내 기여</dt><dd>{{ contribution }}</dd></div>
+</dl>
+{%- endmacro %}
+
+{% block description %}피부 분석에서 추천과 AR 시착까지. VISHUE의 추천·MLOps, LLM 음성 제어, 온디바이스 피부 분석 설계와 실험 기록.{% endblock %}
+{% block pages %}
+    <header id="cover" class="case-cover" data-case-page>
+      <div class="case-width cover-grid">
+        <div>
+          <p class="case-kicker">제품 엔지니어링 포트폴리오</p>
+          <h1 id="vishue-title">VISHUE</h1>
+          <p class="case-tagline">피부 분석에서 추천과<br class="cover-break"> AR 시착까지</p>
+          <p class="cover-scope">추천·MLOps / LLM 음성 제어 / 온디바이스 피부 분석</p>
+          <div class="case-byline">
+            <p><strong>{{ profile.name }}</strong> <span>{{ project.role }}</span></p>
+            <p>SK Networks Family AI Camp 34기 팀 프로젝트 · 2026</p>
+          </div>
+        </div>
+        <div id="service-screen" class="cover-screens" aria-label="VISHUE 앱 화면" role="group">
+          {{ phone('app-home', '상품과 뷰티 콘텐츠를 둘러볼 수 있는 VISHUE 앱 홈', '홈 화면', 1183) }}
+          {{ phone('skin-report', '피부 타입과 피부 상태 항목을 보여 주는 앱 리포트', '피부 리포트') }}
+        </div>
+      </div>
+    </header>
+
+    <section id="overview" class="case-width case-overview" data-case-page aria-labelledby="overview-title">
+      <div>
+        <p class="case-period"><time datetime="2026-10-16">2026.10.16</time> – <time datetime="2026-12-08">2026.12.08</time></p>
+        <h2 id="overview-title">프로젝트 개요</h2>
+        <p>VISHUE는 피부 고민에 맞는 상품을 추천하고, 앱에서 색조를 시착할 수 있는 K-뷰티 서비스입니다.</p>
+        {{ attribution('상품·성분 카탈로그, 공통 상담 API와 서비스 인프라, AR 렌더러', '추천·MLOps, AR 음성 제어·UI/UX, 온디바이스 피부 분석 모델') }}
+      </div>
+      <nav class="case-contents" aria-labelledby="contents-title">
+        <h3 id="contents-title">목차</h3>
+        <ol>
+          <li><a href="#recommendation"><strong>커머스 데이터와 추천</strong><span>성분·리뷰·노출 데이터를 추천과 평가에 연결</span></a></li>
+          <li><a href="#ar-control"><strong>LLM 도구 호출과 실행</strong><span>색상 조회와 시착을 구분하고 앱에서 실행 확인</span></a></li>
+          <li><a href="#skin-analysis"><strong>온디바이스 피부 분석</strong><span>모바일에서 추천 입력을 만들고 학습법 비교</span></a></li>
+        </ol>
+      </nav>
+    </section>
+
+    <section id="recommendation" data-case-page class="case-width case-section ranking-page" aria-labelledby="ranking-title">
+      <p class="case-kicker">커머스 데이터와 추천</p>
+      <h2 id="ranking-title">모공과 건조가 고민이라면 어떤 상품을 먼저 보여줄까?</h2>
+      <p class="case-reading">앞서 추천한 상품이 보완하는 고민을 다음 순위에 반영해 모공 제품만 상위에 몰리는 것을 막았습니다.</p>
+      <div class="case-callout case-split">
+        <div><strong>피부 분석</strong><p>모공 유의 · 건성 피부</p></div>
+        <div><strong>추천 목표</strong><p>모공 케어와 보습에 동일한 우선도 적용</p></div>
+      </div>
+      <p class="table-scroll-hint">표를 좌우로 움직여 모든 열을 볼 수 있습니다.</p>
+      <div class="case-table" tabindex="0" role="region" aria-label="스킨케어 추천 순위 예시">
+        <table>
+          <caption class="sr-only">상품 A 추천 후 후보 점수와 순위</caption>
+          <thead><tr><th scope="col">후보</th><th scope="col">성분으로 확인한 기능</th><th scope="col">처음 점수</th><th scope="col">A를 추천한 뒤</th><th scope="col">순위</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td>모공 케어 5개 중 5개</td><td>1.00</td><td>이미 추천</td><td>1위</td></tr>
+            <tr><th scope="row">B</th><td>모공 케어 5개 중 4개</td><td>0.80</td><td>0.40 (0.80 ÷ 2)</td><td>3위</td></tr>
+            <tr class="highlight-row"><th scope="row">C</th><td>보습 5개 중 3개</td><td>0.60</td><td>0.60 (유지)</td><td>2위</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="case-split ranking-rationale">
+        <div>
+          <p><strong>A가 모공을 보완했으므로 두 번째는 보습 상품 C입니다.</strong></p>
+          <p>기능 충족도는 고민별 기능 태그 가운데 상품 성분이 충족한 비율입니다.</p>
+        </div>
+        <div class="case-formula">
+          <p>고민별 점수 = (우선도 × 후보의 기능 충족도) ÷ (1 + 이미 추천한 상품의 해당 고민 충족도 합)</p>
+          <p>고민별 점수를 합산해 순위를 정합니다.</p>
+        </div>
+      </div>
+      {{ attribution('팀 카탈로그와 검수된 성분·기능 매핑', '고민별 점수 계산과 종합 추천 목록 정렬') }}
+      {{ sources([
+        ('스킨케어 정렬 구현', repo ~ '/blob/main/docs/skincare-recommendations.md'),
+        ('추천에 쓰인 피부 분석 입력', '#skin-analysis')
+      ]) }}
+    </section>
+
+    <section id="review-ratings" data-case-page class="case-width case-section case-split" aria-labelledby="reviews-title">
+      <div>
+        <p class="case-kicker">커머스 데이터와 추천</p>
+        <h2 id="reviews-title">같은 5.0점도 리뷰 수에 따라 추천에서 다르게 반영했습니다</h2>
+        <p>리뷰가 적을수록 전체 상품의 평균을 더 반영하는 경험적 베이즈를 적용했습니다.</p>
+        <h3>스킨케어</h3>
+        <p>940개 상품에서 사전 평균 4.80과 사전 강도 34.87을 추정했습니다. 리뷰가 적으면 표준오차에 비례해 추가 감점을 적용합니다.</p>
+        <h3>AR 첫 팔레트</h3>
+        <p>유효한 상품 평점의 평균과 고정 강도 30을 사용합니다. 첫 방문에는 이 점수로 추천 후보를 고릅니다.</p>
+        {{ sources([
+          ('스킨케어 리뷰 정렬', repo ~ '/blob/main/docs/skincare-recommendations.md'),
+          ('AR 평점 계산', repo ~ '/blob/main/lib/arPalettePicks.ts')
+        ]) }}
+      </div>
+      <figure class="case-panel case-panel-dark review-figure">
+        <figcaption><strong>별점 5.00점인 두 상품</strong><br>스킨케어 예시 · 불확실성 감점 적용 전</figcaption>
+        <dl>
+          <div><dt>리뷰 3건</dt><dd><b>4.82</b><span>상품 별점 비중 7.9%</span></dd><dd class="review-track" aria-hidden="true" style="--share:7.9%"></dd></div>
+          <div><dt>리뷰 300건</dt><dd><b>4.98</b><span>상품 별점 비중 89.6%</span></dd><dd class="review-track" aria-hidden="true" style="--share:89.6%"></dd></div>
+        </dl>
+        <p>상품 별점 반영 비중 = 리뷰 수 ÷ (리뷰 수 + 사전 강도)</p>
+      </figure>
+    </section>
+
+    <section id="recommendation-events" data-case-page class="case-width case-section" aria-labelledby="events-title">
+      <p class="case-kicker">커머스 데이터와 추천</p>
+      <h2 id="events-title">사용자가 실제로 본 색을 학습 데이터로 만들었습니다</h2>
+      <p class="case-reading">추천 후보에서 실제 노출을 가려내고, 동일 노출에서 발생한 장바구니 담기를 정답으로 연결합니다.</p>
+      <ol class="case-steps steps-across">
+        <li><div><h3>추천 요청과 후보</h3><code>request_id → candidate_id</code><p>요청별 상품·호수 후보를 기록합니다.</p></div></li>
+        <li><div><h3>실제 노출</h3><code>impression_id</code><p>화면 안에서 500ms 유지하거나 직접 선택한 색을 기록합니다.</p></div></li>
+        <li><div><h3>장바구니</h3><code>cart_add</code><p>같은 회원·세션·노출의 담기를 1로 기록합니다.</p></div></li>
+        <li><div><h3>구매</h3><span>추천 세션</span><p>결제 확인을 추천 세션에 귀속해 A/B로 집계합니다.</p></div></li>
+      </ol>
+      <div class="case-callout training-examples">
+        <strong>한 요청의 학습 행</strong>
+        <dl>
+          <div><dt>코랄</dt><dd>시착만 <b>0</b></dd></div>
+          <div><dt>로즈</dt><dd>노출 후 담기 <b>1</b></dd></div>
+          <div><dt>베리</dt><dd>노출 후 무반응 <b>0</b></dd></div>
+        </dl>
+      </div>
+      <p class="case-reading">부위·색 계열·CIELAB 명도와 채도·제형·당시 리뷰·직전 90일 행동 등 10개를 입력으로 사용합니다. 화면에 뜨지 않은 색과 다른 팔레트에서 담은 색은 이 요청의 학습 행에서 제외합니다.</p>
+      {{ attribution('카탈로그, 회원·상품·주문 API', '학습 단위·라벨·피처 정의') }}
+      {{ sources([('추천 이벤트 명세와 입력 10개', repo ~ '/blob/main/docs/ar-recommendation-mlops-v1.0.md')]) }}
+    </section>
+
+    <section id="mlops" data-case-page class="case-width case-section" aria-labelledby="mlops-title">
+      <p class="case-kicker">커머스 데이터와 추천</p>
+      <h2 id="mlops-title">룰 기반 추천을 유지하고 후보 모델을 검증했습니다</h2>
+      <p class="case-reading">오프라인은 순위 품질을, 온라인 A/B는 실제 구매를 확인하도록 설계했습니다.</p>
+      <div class="case-split case-section-grid">
+        <ol class="case-steps">
+          <li><div><h3>시간순 분할</h3><p>관찰이 끝난 요청을 70:15:15로 나누고, 경계에 걸친 세션은 앞 구간에서 제외합니다.</p></div></li>
+          <li><div><h3>오프라인 평가</h3><p>검증 NDCG@3로 학습 설정을 고르고, 최신 시험셋에서 같은 후보로 기준 룰과 비교합니다.</p></div></li>
+          <li><div><h3>온라인 적용 기준</h3><p>같은 UI에서 기존 룰과 비교합니다. 빈 팔레트와 룰로 대체한 응답도 포함해 전체 추천 세션 대비 결제 확인율을 봅니다.</p></div></li>
+        </ol>
+        <aside class="case-panel">
+          <h3>구현을 확인한 범위</h3>
+          <p>합성 로그로 학습한 모델 번들을 교체하고 롤백했습니다. 추천 응답의 <code>policy_version</code>으로 적용 버전을 확인했습니다.</p>
+          <h3>MLflow</h3>
+          <p>설정·지표·<code>model.cbm</code>을 저장하고 관리자 화면에서 실행별 결과를 조회합니다.</p>
+          <p class="case-note">실사용 구매율은 후속 A/B 대상입니다.</p>
+        </aside>
+      </div>
+      {{ attribution('DB·API·배포 인프라', '학습 평가, MLflow 추적과 A/B 도입 기준') }}
+      {{ sources([
+        ('학습과 A/B 설계', repo ~ '/blob/main/docs/ar-recommendation-mlops-v1.0.md'),
+        ('격리 환경 검증 기록', repo ~ '/blob/main/docs/ar-recommendation-mlops-v1.3-test-report.md')
+      ]) }}
+    </section>
+
+    <section id="ar-control" data-case-page class="ar-feature" aria-labelledby="try-on-title">
+      <div class="case-width case-split phone-feature">
+        <div>
+          <p class="case-kicker">LLM 도구 호출과 실행</p>
+          <h2 id="try-on-title">시착하던 색을 말로 이어서 조절합니다</h2>
+          <p>“조금 더 연하게”가 사용자가 지금 보는 호수에 적용되도록 직접 탐색과 대화의 상태를 연결했습니다.</p>
+          <h3>탐색 중에는 색을 유지하고, 고른 뒤에 적용</h3>
+          <p>필터를 바꿔도 착용색을 유지합니다. 음성 모드에서도 현재 제품과 비교 버튼을 같은 위치에 두고 부위·호수·강도를 공유합니다.</p>
+          <p>팀은 얼굴 추적과 WebGL 합성을 구현했습니다. 실제 립 도포와 비교한 대표 사례의 색차 ΔE00는 0.31이었습니다(기준 1.8 이하).</p>
+          <p><strong>내 기여</strong> 직접 탐색·대화 UI/UX와 공통 상태 연결</p>
+          {{ sources([
+            ('AR 화면 설계', repo ~ '/blob/main/docs/AR_SPEC.md'),
+            ('팀 AR 합성 방식', repo ~ '/blob/main/docs/AR_MAKEUP_CALC.md')
+          ]) }}
+          <p class="case-note">팀 평가 출처 · 최종 발표자료 20·23–24쪽</p>
+        </div>
+        {{ phone('ar-explore', '현재 착용한 립 색과 색상 선택지를 보여 주는 직접 탐색 화면', '카메라를 끈 직접 탐색 화면', lazy=true) }}
+      </div>
+    </section>
+
+    <section id="ar-commands" data-case-page class="case-width case-section" aria-labelledby="commands-title">
+      <p class="case-kicker">LLM 도구 호출과 실행</p>
+      <h2 id="commands-title">같은 색을 말해도 조회와 시착은 다른 명령으로 실행합니다</h2>
+      <p class="case-reading">앱이 제공한 <code>ControlScreen</code>의 조작 키만 <code>ar_control</code>의 <code>choice</code>에 넣습니다.</p>
+      <div class="case-split case-section-grid command-pair">
+        <div class="case-panel">
+          <h3>색상 조회</h3>
+          <blockquote>“차분한 핑크 립 있어?”</blockquote>
+          <p><code>find_shades/lip/by_color</code></p>
+          <p>현재 착용색을 유지하고 카탈로그에서 조건에 맞는 호수를 찾습니다.</p>
+        </div>
+        <div class="case-panel case-panel-dark">
+          <h3>실제 시착</h3>
+          <blockquote>“차분한 핑크 립 하나 발라줘”</blockquote>
+          <p><code>apply_shade/lip/by_color</code></p>
+          <p>실제 호수를 골라 앱의 적용 함수를 실행하고 화면 반영을 확인합니다.</p>
+        </div>
+      </div>
+      <p class="case-formula">앱에서 상태 버전 확인 → 기본 시착 함수 실행 → 렌더 반영 확인 → 사용자 응답</p>
+      <p class="case-reading">두 요청은 <code>family=pink</code>와 <code>chroma=muted</code>를 공유할 수 있습니다. 정확한 호수명이 있으면 <code>catalogTarget</code>으로 실제 상품·호수 ID를 확인합니다.</p>
+      {{ attribution('공통 상담 API·Luna, 상품·호수 검색', '동적 도구 스키마, 상태 검증과 응답 계약') }}
+      {{ sources([
+        ('함수 도구 스키마', repo ~ '/blob/main/backend/chatbot/app/schemas/ar_tool.py'),
+        ('앱 명령 검증', repo ~ '/blob/main/hooks/useArCommand.ts')
+      ]) }}
+    </section>
+
+    <section id="ar-follow-up" data-case-page class="case-width case-section" aria-labelledby="follow-up-title">
+      <p class="case-kicker">LLM 도구 호출과 실행</p>
+      <h2 id="follow-up-title">“조금 더”를 이어갈 수 있는 조건을 정의했습니다</h2>
+      <p class="case-reading">실행 결과를 이어가려면 직전에 확인된 조작과 현재 착용 상태를 함께 알아야 합니다.</p>
+      <div class="case-panel case-panel-dark">
+        <dl class="follow-up-flow">
+          <div><dt>이전 조작 확인</dt><dd>립 발색 0.55 → 0.45</dd></div>
+          <div><dt>다음 발화</dt><dd>“조금 더”</dd></div>
+          <div><dt>같은 호수에 적용</dt><dd>립 발색 0.45 → 0.40</dd></div>
+        </dl>
+        <p><code>continue_intensity</code> · 마지막으로 확인된 감소량 0.10의 절반을 추가로 적용</p>
+      </div>
+      <h3>실패 사례 · 손으로 호수를 바꾼 뒤 “조금 더”</h3>
+      <p class="case-reading">다른 호수로 바꾼 뒤 요청하자 모델은 어느 방향인지 묻지 않고 발색을 높였습니다. 확인된 조작 상태가 이어지지 않을 때는 방향을 재확인할 필요가 있습니다.</p>
+      <div class="case-callout evaluation-result">
+        <strong>38 / 40</strong>
+        <p>로컬 조작 검사에서 38건이 기준을 통과했습니다. 착용색이 맞아도 답변의 브랜드명이 실제와 다른 경우가 있어 화면 조작과 답변 사실을 따로 확인했습니다.</p>
+      </div>
+      {{ attribution('Redis와 상담 API', '후속 조작 설계·실패 분석') }}
+      <p class="case-note">조작 평가 1회 · 렌더러 대역 사용 · STT 제외</p>
+      {{ sources([('성공·실패 재현 기록', repo ~ '/blob/main/docs/AR_CONTROL_EVALUATION.md')]) }}
+    </section>
+
+    <section id="ar-routing" data-case-page class="case-width case-section" aria-labelledby="routing-title">
+      <p class="case-kicker">LLM 도구 호출과 실행</p>
+      <h2 id="routing-title">팀 상담 시스템에서 AR 실행은 어디에 연결되나</h2>
+      <p class="case-reading">공통 요청은 앱의 문맥을 받아 질문, 상품 조회, 화면 변경에 맞는 경로로 분기합니다.</p>
+      <div class="case-split case-section-grid routing-grid">
+        <div class="case-panel">
+          <h3>VISHUE 앱</h3><p>텍스트·음성과 현재 화면 상태</p>
+          <h3>Chat API → ChatService</h3><p>요청을 검증해 경로를 고릅니다. 일반 상담은 Luna, 복합 상담은 LangGraph가 처리합니다.</p>
+        </div>
+        <dl class="routing-paths">
+          <div><dt>지식 질문</dt><dd>pgvector에서 원문을 찾고 인용 근거와 답변의 주장을 검증합니다.</dd></div>
+          <div><dt>상품·룩 조회</dt><dd>카탈로그·추천 API에서 성분·가격·옵션·룩을 조회해 카드로 돌려줍니다.</dd></div>
+          <div><dt>AR 조작</dt><dd><code>ar_control</code> → 앱 상태 검사·실행 → 렌더 결과(ACK) → 사용자 응답</dd></div>
+        </dl>
+      </div>
+      {{ attribution('Redis 세션과 Langfuse 실행 관측', 'AR 조작 경로의 도구 스키마와 앱 실행 결과 반환 연결') }}
+      <p class="case-note">출처 · 최종 발표자료 27–28쪽</p>
+      {{ sources([
+        ('팀 AI 아키텍처 문서', repo ~ '/blob/main/docs/ai-design/02-architecture.md'),
+        ('상담과 AR 요청 분기', repo ~ '/blob/main/backend/chatbot/app/services/chat_service.py')
+      ]) }}
+    </section>
+
+    <section id="skin-analysis" data-case-page class="case-width case-section" aria-labelledby="backbone-title">
+      <p class="case-kicker">온디바이스 피부 분석</p>
+      <h2 id="backbone-title">스마트폰에서 관리가 필요한 피부 신호를 찾았습니다</h2>
+      <p class="case-note">개인 기여 · 모바일 백본 선정, 피부 중증도 실험과 서비스 판단 기준 설계</p>
+      <div class="case-split case-section-grid">
+        <div>
+          <h3>기기 안에서 분석하기에 적절한 모델</h3>
+          <p>얼굴 사진을 기기에서 처리하기 위해 모델 크기와 ±1등급 정확도를 함께 비교했습니다.</p>
+          <div class="case-table backbone-table" tabindex="0" role="region" aria-label="피부 등급 예측 백본 비교">
+            <table>
+              <caption class="sr-only">백본별 파라미터와 선행 연구의 ±1등급 정확도</caption>
+              <thead><tr><th scope="col">백본</th><th scope="col">파라미터 참고</th><th scope="col">±1등급 정확도</th></tr></thead>
+              <tbody>
+                <tr class="highlight-row"><th scope="row">MobileNetV3-Large</th><td>420만</td><td>87.87%</td></tr>
+                <tr><th scope="row">ResNet-50</th><td>2,351만</td><td>91.52%</td></tr>
+                <tr><th scope="row">CoAtNet-4</th><td>2.75억</td><td>93.26%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>정확도 차이 3.65~5.39%p와 파라미터 차이를 함께 고려해 MobileNetV3-Large를 선택했습니다.</p>
+        </div>
+        <div>
+          <h3>앱에서 필요한 모공 판정</h3>
+          <p>0~5등급을 0.0~1.0으로 매핑해 등급 간 거리를 학습했습니다. 5등급 인물 그룹을 바꿔 평가하자 60개 중 정확히 맞힌 영역은 0개였습니다.</p>
+          <div class="case-panel case-panel-dark grade-panel">
+            <strong>0–2등급 양호 / 3등급 이상 유의</strong>
+            <p>1·2등급의 추천 방향은 같습니다. 추천을 바꾸는 2·3등급의 경계를 직접 학습했습니다.</p>
+          </div>
+        </div>
+      </div>
+      <p class="case-note">정확도는 선행 연구의 DSLR 시험셋 기준입니다. 파라미터는 VISHUE 모공 실험(MobileNetV3-Large·ResNet-50)과 CoAtNet 원 논문(원형 CoAtNet-4)에서 가져왔습니다.</p>
+      {{ sources([
+        ('피부 등급 예측 논문 표 6', 'https://doi.org/10.1111/srt.70375'),
+        ('CoAtNet 논문 표 5', 'https://arxiv.org/abs/2106.04803')
+      ]) }}
+    </section>
+
+    <section id="skin-report" data-case-page class="case-width case-section report-feature" aria-labelledby="report-title">
+      <div>
+        <p class="case-kicker">온디바이스 피부 분석</p>
+        <h2 id="report-title">모공 점수가 추천 입력이 되기까지</h2>
+        <p class="case-note">내 기여 · 모바일 모델의 입출력·리포트와 추천 API 연결</p>
+        <ol class="case-steps">
+          <li><div><h3>부위별 ROI 추출</h3><p>모공은 볼, 색소침착은 이마·볼, 주름은 이마·미간·눈가를 써서 256×256 RGB로 변환하고 채널별 정규화를 적용합니다.</p></div></li>
+          <li><div><h3>ONNX 모델 추론</h3><p>ROI마다 한 개의 logit을 얻고 sigmoid로 0~1 점수를 만듭니다. 0.5 이상이면 유의입니다.</p></div></li>
+          <li><div><h3>추천 API 입력</h3><p>항목별 ROI 최댓값을 피부 타입·설문과 함께 전달합니다. 얼굴 사진과 개별 ROI는 기기에 남습니다.</p></div></li>
+        </ol>
+        <p class="case-formula">왼쪽 볼 0.90 · 오른쪽 볼 0.10 → 대표 0.90 → 모공 유의</p>
+        {{ sources([('모바일 전처리와 ONNX 실행', repo ~ '/tree/main/modules/skin-analysis')]) }}
+      </div>
+      <div class="case-panel phone-feature-panel">
+        {{ phone('skin-report', 'VISHUE 앱에서 건성 피부 타입과 피부 상태별 결과를 확인하는 화면', '앱의 피부 리포트', lazy=true) }}
+      </div>
+    </section>
+
+    <section id="training" data-case-page class="case-width case-section" aria-labelledby="training-title">
+      <p class="case-kicker">온디바이스 피부 분석</p>
+      <h2 id="training-title">같은 조건에서 Loss와 Optimizer만 바꿨습니다</h2>
+      <p class="case-note">개인 기여 · 연구 설정을 적용한 이진 기준 모델과 VISHUE v4.1의 통제 비교</p>
+      <div class="case-callout"><strong>고정 조건</strong><p>동일 스마트폰 ROI와 인물 분할, 백본, 이진 라벨, 전처리·증강, 샘플링, 배치·스케줄, 시드(42), 평가 임계값(0.5)</p></div>
+      <div class="case-table training-table" tabindex="0" role="region" aria-label="학습 조건 비교">
+        <table>
+          <caption class="sr-only">비교군과 VISHUE v4.1에서 변경한 학습 조건</caption>
+          <thead><tr><th scope="col">변경 항목</th><th scope="col">연구 설정 기반 이진 비교군</th><th scope="col">VISHUE v4.1</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Loss</th><td>CB Focal (β=0.999, γ=2)</td><td>빈도 역수 가중 BCE</td></tr>
+            <tr><th scope="row">Optimizer</th><td>Adam</td><td>AdamW + SAM (ρ=0.05)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="case-reading">빈도 역수 가중 BCE는 드문 유의 클래스에 더 비중을 둡니다. SAM은 가중치가 조금 변해도 손실이 크게 증가하지 않는 해를 찾습니다.</p>
+      <p class="case-reading">F2는 놓친 유의 사례(FN)에 위양성(FP)보다 큰 가중치를 줍니다. Precision과 Recall도 함께 확인했습니다.</p>
+      <p class="case-note">실험 기록 · 양호·유의 이진 모델 학습법 비교 (2026.12.05)</p>
+    </section>
+
+    {% set results = [
+      {'label': '모공', 'sample': '822 ROI / 138명', 'f2': ['50.97', '54.68'], 'other': ['36.93 → 38.04', '56.33 → 61.39', '152 → 158']},
+      {'label': '주름', 'sample': '1,410 ROI / 139명', 'f2': ['82.63', '86.65'], 'other': ['80.08 → 79.85', '83.30 → 88.53', '103 → 111']},
+      {'label': '색소침착', 'sample': '1,245 ROI / 139명', 'f2': ['77.20', '80.16'], 'other': ['69.61 → 66.12', '79.37 → 84.66', '131 → 164']}
+    ] %}
+    {% set result_columns = ['판정 적중률 (%)', '발견율 (%)', '잘못 표시 (건)'] %}
+    <section id="results" data-case-page class="case-width case-section" aria-labelledby="results-title">
+      <p class="case-kicker">온디바이스 피부 분석</p>
+      <h2 id="results-title">F2가 올랐고 잘못 표시한 건수도 늘었습니다</h2>
+      <p class="case-reading">동일 스마트폰 시험셋에서 3등급 이상을 관리 대상으로 분류했습니다.</p>
+      <p class="results-legend"><span>기준 모델</span><span>VISHUE v4.1</span></p>
+      <div class="case-table results-table" tabindex="0" role="region" aria-label="피부 항목별 시험 결과">
+        <table role="table">
+          <caption class="sr-only">동일 시험셋에서 기준 모델과 VISHUE v4.1 비교</caption>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">관리 필요 판정</th><th scope="col" role="columnheader">F2 (%)</th>{% for column in result_columns %}<th scope="col" role="columnheader">{{ column }}</th>{% endfor %}</tr></thead>
+          <tbody role="rowgroup">
+            {% for row in results %}
+            <tr role="row">
+              <th scope="row" role="rowheader">{{ row.label }}<small>{{ row.sample }}</small></th>
+              <td role="cell" class="result-f2">
+                <span class="result-mobile-label" aria-hidden="true">F2 (%)</span>
+                {% for value in row.f2 %}
+                <span class="result-bar" style="--score:{{ value }}%">
+                  <span aria-hidden="true"></span><span><span class="sr-only">{{ '기준 모델' if loop.first else 'VISHUE v4.1' }} </span>{{ value }}</span>
+                </span>
+                {% endfor %}
+              </td>
+              {% for value in row.other %}<td role="cell"><span class="result-mobile-label" aria-hidden="true">{{ result_columns[loop.index0] }}</span>{{ value }}</td>{% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="case-panel case-panel-dark results-takeaway"><strong>모공에서 놓친 곳 69 → 61개</strong><span>잘못 표시한 곳 152 → 158개</span></div>
+      <p class="case-reading">반복 사용한 시험셋·단일 시드에서 Loss와 Optimizer 변경을 함께 비교한 결과입니다.</p>
+      <p class="case-note">수치 출처 · 양호·유의 이진 모델 학습법 비교의 시험 혼동행렬 (2026.12.05)</p>
+    </section>
+{% endblock %}

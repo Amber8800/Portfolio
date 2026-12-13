@@ -1,0 +1,70 @@
+{% macro sources(links) -%}
+<ul class="case-sources" aria-label="관련 자료">
+  {% for label, url in links %}
+  <li><a href="{{ url }}">{{ label }}{% if not url.startswith('#') %} <span aria-hidden="true">↗</span>{% endif %}</a></li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
+
+{% macro page(id, topic, title, lead) -%}
+<section id="{{ id }}" class="case-width case-section" data-case-page aria-labelledby="{{ id }}-title">
+  <p class="case-kicker">{{ topic }}</p>
+  <h2 id="{{ id }}-title">{{ title }}</h2>
+  <p>{{ lead }}</p>
+  {{ caller() }}
+</section>
+{%- endmacro %}
+
+{% macro overview(period, title, lead, chapters) -%}
+<section id="overview" class="case-width case-overview" data-case-page aria-labelledby="overview-title">
+  <div>
+    <p class="case-period">{{ period }}</p>
+    <h2 id="overview-title">{{ title }}</h2>
+    <p>{{ lead }}</p>
+    {{ caller() }}
+  </div>
+  <nav class="case-contents" aria-label="목차">
+    <h3>목차</h3>
+    <ol>
+      {% for target, label, numbers in chapters %}
+      <li><a href="#{{ target }}"><strong>{{ label }}</strong><span>{{ numbers }}쪽</span></a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+</section>
+{%- endmacro %}
+
+{% macro table(label, columns, rows, highlight=none) -%}
+<div class="case-table data-table" tabindex="0" role="region" aria-label="{{ label }}">
+  <table>
+    <caption class="sr-only">{{ label }}</caption>
+    <thead><tr>{% for col in columns %}<th scope="col">{{ col }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr{% if row[0] == highlight %} class="highlight-row"{% endif %}>
+        <th scope="row">{{ row[0] }}</th>
+        {% for value in row[1:] %}<td>{{ value }}</td>{% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{%- endmacro %}
+
+{% macro steps(items, across=true) -%}
+<ol class="case-steps{% if across %} steps-across{% endif %}">
+  {% for title, text in items %}
+  <li><div><h3>{{ title }}</h3><p>{{ text }}</p></div></li>
+  {% endfor %}
+</ol>
+{%- endmacro %}
+
+{% macro screenshot(file, width, height, alt, caption) -%}
+<figure class="case-screen">
+  {% set src = root ~ 'assets/projects/' ~ project.slug ~ '/' ~ file %}
+  <a href="{{ src }}" aria-label="{{ caption }} 원본 보기">
+    <img src="{{ src }}" width="{{ width }}" height="{{ height }}" alt="{{ alt }}" decoding="async">
+  </a>
+  <figcaption>{{ caption }}</figcaption>
+</figure>
+{%- endmacro %}

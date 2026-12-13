@@ -1,0 +1,169 @@
+{# Shared labels for the presentation diagram and its narrow-screen reading order. #}
+{% set preprocessing = [
+  ('사용자 질문', '질문 입력', 'question', 24, 208),
+  ('Initialize', '상태 · 카테고리 초기화', 'settings', 258, 222),
+  ('Guardrail', '서비스 범위 판정', 'check', 506, 214),
+  ('Contextualize', '대화 맥락 → 독립 질문', 'context', 746, 236),
+  ('Router', 'Policy · Notice · Tax', 'router', 1008, 248)
+] %}
+{% set policy_nodes = [
+  ('개인화 검색어', '사용자 조건 반영'), ('Hybrid Search', 'Dense + BM25'), ('RRF · Rerank', '근거 후보 최종 정렬')
+] %}
+{% set notice_nodes = [('Backend 공고 결과', '백엔드에서 검색·필터링'), ('Answer Context', '공고 정보를 답변에 사용')] %}
+{% set evidence_nodes = [('근거 검색', 'Cache + Hybrid Retrieval'), ('근거 검증', 'Evidence Check')] %}
+{% set calculation_nodes = [('계산 계획', '필요 입력값 정리'), ('Calculator', '검증된 입력으로 결정적 계산')] %}
+
+{% macro node(item, x, y, width, height, kind='') -%}
+<g transform="translate({{ x }} {{ y }})" class="lg-node {{ kind }}">
+  <rect width="{{ width }}" height="{{ height }}" rx="14"/>
+  <text x="{{ width / 2 }}" y="{{ height / 2 - 4 }}">{{ item[0] }}</text>
+  <text class="lg-note" x="{{ width / 2 }}" y="{{ height / 2 + 15 }}">{{ item[1] }}</text>
+</g>
+{%- endmacro %}
+
+{% macro badge(icon, x, y) -%}
+<g transform="translate({{ x }} {{ y }})">
+  <circle r="18" fill="#d9f4e6"/>
+  <use href="#lg-{{ icon }}" x="-11" y="-11" class="lg-icon"/>
+</g>
+{%- endmacro %}
+
+<figure class="langgraph" aria-label="창업ON 질문 처리 경로">
+  <svg class="lg-map" viewBox="0 0 1280 606" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      {% for key, color in [('main', '#10815e'), ('secondary', '#758f86')] %}
+      <marker id="lg-{{ key }}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M0 0 8 4 0 8Z" fill="{{ color }}"/>
+      </marker>
+      {% endfor %}
+      <g id="lg-question" fill="currentColor" stroke="none"><circle cx="4" cy="11" r="2"/><circle cx="11" cy="11" r="2"/><circle cx="18" cy="11" r="2"/></g>
+      <g id="lg-settings" fill="#d9f4e6"><path d="M2 4H20M2 11H20M2 18H20"/><circle cx="7" cy="4" r="2.5"/><circle cx="15" cy="11" r="2.5"/><circle cx="9" cy="18" r="2.5"/></g>
+      <path id="lg-check" stroke-width="2.4" d="M2 11 9 18 20 4"/>
+      <g id="lg-context"><rect x="3" y="1" width="16" height="20" rx="2"/><path d="M7 6H15M7 11H15M7 16H13"/></g>
+      <g id="lg-router"><path d="M3 3 11 11 19 3M11 11V19"/><circle cx="3" cy="3" r="1.6"/><circle cx="19" cy="3" r="1.6"/><circle cx="11" cy="19" r="1.6"/></g>
+      <g id="lg-policy"><path d="M4 1H13L19 7V21H4ZM13 1V7H19M7 11H15M7 15H13"/></g>
+      <g id="lg-notice"><path d="M2 8H7L16 3V19L7 14H2ZM5 14 7 20H10L8 15M19 7 21 5M19 11H22M19 15 21 17"/></g>
+      <g id="lg-tax"><rect x="3" y="1" width="16" height="20" rx="2"/><rect x="6" y="4" width="10" height="4" rx="1"/><path d="M7 12H7.2M11 12H11.2M15 12H15.2M7 16H7.2M11 16H11.2M15 16H15.2" stroke-width="2.4"/></g>
+    </defs>
+
+    <rect width="1280" height="138" rx="20" fill="#e6f6ed"/>
+    {% for title, note, icon, x, w in preprocessing %}
+    <g transform="translate({{ x }} 14)" class="lg-pre">
+      <rect width="{{ w }}" height="66" rx="16" fill="{{ '#133f32' if loop.first else '#f5fdf9' if loop.last else '#fff' }}" stroke="#c9e0d5"/>
+      {{ badge(icon, 28, 33) }}
+      <text x="56" y="29" class="{{ 'lg-inverse' if loop.first }}">{{ title }}</text>
+      <text x="56" y="50" class="lg-note {{ 'lg-inverse' if loop.first }}">{{ note }}</text>
+    </g>
+    {% if not loop.last %}<path class="lg-arrow" d="M{{ x + w }} 47h25"/>{% endif %}
+    {% endfor %}
+    <text x="123" y="113" class="lg-label">공통 전처리 흐름</text>
+    <path class="lg-arrow lg-optional" d="M369 80V109H453"/>
+    <rect x="454" y="90" width="366" height="38" rx="12" fill="white"/>
+    <text x="637" y="114">Roadmap Coach<tspan class="lg-note" dx="14">로드맵 질문은 바로 응답</tspan></text>
+    <path class="lg-arrow lg-optional" d="M820 109H900"/>
+    <rect x="902" y="93" width="110" height="32" rx="16" fill="#d3eddf"/>
+    <text x="957" y="114" class="lg-label">응답 종료</text>
+
+    <path class="lg-arrow lg-main" d="M1132 80V155H147V175"/>
+    <path class="lg-arrow lg-main" d="M439 155V175"/>
+    <path class="lg-arrow lg-main" d="M932 155V175"/>
+
+    <rect x="10" y="176" width="274" height="332" rx="21" fill="#e0f8e9" stroke="#cce9d9"/>
+    <rect x="302" y="176" width="274" height="332" rx="21" fill="#e0eff9" stroke="#cbdfed"/>
+    <rect x="594" y="176" width="676" height="332" rx="21" fill="#e0f8e9" stroke="#cce9d9"/>
+    {{ badge('policy', 44, 206) }}
+    {{ badge('notice', 336, 206) }}
+    {{ badge('tax', 628, 206) }}
+    <g class="lg-headings">
+      <text x="72" y="213">정책 검색</text>
+      <text x="364" y="213">공고 조회</text>
+      <text x="656" y="213">세금 질의·계산</text>
+    </g>
+    {% for item in policy_nodes %}{{ node(item, 28, 236 + loop.index0 * 89, 238, 63) }}{% endfor %}
+    <path class="lg-arrow" d="M147 299V324"/>
+    <path class="lg-arrow" d="M147 388V413"/>
+    {% for item in notice_nodes %}{{ node(item, 320, 247 + loop.index0 * 108, 238, 70) }}{% endfor %}
+    <path class="lg-arrow" d="M439 317V354"/>
+    <rect x="352" y="445" width="174" height="32" rx="16" fill="#c8e3f3"/>
+    <text x="439" y="466" class="lg-notice">Vector RAG 미사용</text>
+
+    {{ node(('질문 의도 판별', '설명 질문과 계산 요청 구분'), 818, 185, 420, 50) }}
+    <path class="lg-arrow" d="M1028 235V244H932V253"/>
+    <rect x="841" y="254" width="182" height="34" rx="17" fill="#c4ead5" stroke="#a4d7c0"/>
+    <text x="932" y="277" class="lg-label">계산이 필요한가?</text>
+    <path class="lg-arrow lg-main" d="M841 271H771V307"/>
+    <path class="lg-arrow lg-main" d="M1023 271H1133V307"/>
+    <text x="794" y="262" class="lg-label">NO</text>
+    <text x="1109" y="262" class="lg-label">YES</text>
+    {{ node(evidence_nodes[0], 668, 308, 206, 50) }}
+    {{ node(evidence_nodes[1], 668, 389, 206, 50) }}
+    {{ node(calculation_nodes[0], 1030, 308, 206, 50) }}
+    {{ node(calculation_nodes[1], 1030, 389, 206, 50, 'lg-calculator') }}
+    <path class="lg-arrow" d="M771 358V388"/>
+    <path class="lg-arrow lg-optional" d="M668 416H649V333H667"/>
+    <text x="624" y="365" class="lg-small">근거<tspan x="624" dy="16">부족 시</tspan><tspan x="624" dy="16">재검색</tspan></text>
+    <path class="lg-arrow lg-optional" d="M1030 333H984V403H875"/>
+    <text x="928" y="360" class="lg-small">법적 근거가<tspan x="928" dy="17">필요한 계산</tspan></text>
+    <path class="lg-arrow lg-main" d="M874 429H1029"/>
+    <text x="952" y="449" class="lg-small">근거 확인 후 계산</text>
+    <path class="lg-arrow lg-main" d="M1133 358V388"/>
+    <text x="1184" y="378" class="lg-small">직접 계산</text>
+    {% for x, label in [(771, '근거 기반 답변'), (1133, '계산 결과 → LLM 전달')] %}
+    <path class="lg-arrow lg-main" d="M{{ x }} 439V465"/>
+    <rect x="{{ x - 103 }}" y="466" width="206" height="32" rx="16" fill="#cbeadc"/>
+    <text x="{{ x }}" y="487" class="lg-label">{{ label }}</text>
+    {% endfor %}
+
+    <path class="lg-arrow lg-main" d="M147 508V574H291"/>
+    <path class="lg-arrow" d="M439 508V541"/>
+    <path class="lg-arrow lg-main" d="M771 498V541"/>
+    <path class="lg-arrow lg-main" d="M1133 498V523H920V541"/>
+    <rect x="292" y="542" width="696" height="64" rx="16" fill="#133f32"/>
+    <text x="640" y="568" class="lg-inverse lg-answer">LLM Unified Answer</text>
+    <text x="640" y="591" class="lg-inverse lg-note">검색 근거와 계산 결과를 바탕으로 응답 생성 · 출처 · status · fallback</text>
+    <path class="lg-arrow lg-main" d="M988 574H1079"/>
+    <rect x="1080" y="554" width="134" height="40" rx="20" fill="#d9f2e6"/>
+    <text x="1147" y="580" class="lg-label">응답 완료</text>
+  </svg>
+
+  <div class="lg-reading">
+    <section>
+      <h3>공통 전처리 흐름</h3>
+      <ol>
+        {% for title, note, icon, x, w in preprocessing %}
+        <li><strong>{{ title }}</strong> · {{ note }}
+          {% if icon == 'settings' %}<aside>↳ Roadmap Coach · 로드맵 질문은 바로 응답하고 종료합니다.</aside>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% for title, nodes in [('정책 검색', policy_nodes), ('공고 조회', notice_nodes)] %}
+    <section class="{{ 'lg-notice-panel' if loop.last }}">
+      <h3>{{ title }}</h3>
+      <ol>{% for name, note in nodes %}<li><strong>{{ name }}</strong> · {{ note }}</li>{% endfor %}</ol>
+      {% if loop.last %}<p>공고 조회에는 Vector RAG를 사용하지 않습니다.</p>{% endif %}
+    </section>
+    {% endfor %}
+    <section>
+      <h3>세금 질의·계산</h3>
+      <p>질문 의도 판별 → 계산이 필요한가?</p>
+      <h4>NO · 법령 설명</h4>
+      <ol>
+        {% for name, note in evidence_nodes %}<li><strong>{{ name }}</strong> · {{ note }}</li>{% endfor %}
+        <li>근거가 부족하면 재검색하고, 충분하면 근거 기반 답변을 만듭니다.</li>
+      </ol>
+      <h4>YES · 세액 계산</h4>
+      <ol>
+        <li><strong>{{ calculation_nodes[0][0] }}</strong> · {{ calculation_nodes[0][1] }}</li>
+        <li>법적 근거가 필요하면 근거 검증을 거칩니다. 그 외에는 바로 계산합니다.</li>
+        <li><strong>{{ calculation_nodes[1][0] }}</strong> · {{ calculation_nodes[1][1] }}</li>
+        <li>계산 결과를 LLM에 전달합니다.</li>
+      </ol>
+    </section>
+    <section class="lg-final">
+      <h3>LLM Unified Answer</h3>
+      <p>세 경로에서 받은 검색 근거와 계산 결과를 바탕으로 응답을 생성합니다.</p>
+      <p>출처 · status · fallback → 응답 완료</p>
+    </section>
+  </div>
+</figure>

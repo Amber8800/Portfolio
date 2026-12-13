@@ -1,6 +1,7 @@
 order = 1
 orbit = { radius = 1.20, focus_zoom = 0.91 }
 name = "VISHUE"
+detail_template = "projects/vishue.html"
 stage = "최종 프로젝트"
 summary = "피부 분석 및 화장품 추천 서비스"
 role = "피부 모델 학습 · 기기 내 추론"
@@ -34,7 +35,3 @@ context = "동일 테스트 분할 · 138명 · 822개 피부 영역"
 [[links]]
 label = "팀 저장소"
 url = "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-FINAL-2TEAM"
-
-[[links]]
-label = "전처리 비교 실험 원문"
-url = "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-FINAL-2TEAM/blob/9e8999dd5a3f2622c54d1787a776d4990bbcf9d0/reports/skin-analysis/skin-binary-bundle-20261101/reports/pore/report.md#최종-test-비교"

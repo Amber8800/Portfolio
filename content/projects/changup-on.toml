@@ -1,6 +1,7 @@
 order = 2
 orbit = { radius = 0.98, focus_zoom = 1.04 }
 name = "창업ON"
+detail_template = "projects/changup-on.html"
 summary = "창업자를 위한 정책·세무 AI"
 role = "챗봇 검색 · 사업계획서 작성 서비스 · AWS 인프라"
 brief_contribution = "세무 챗봇의 반복 검색 개선 · 62턴 평가 평균 응답 시간 29.6% 단축"

@@ -109,7 +109,7 @@ def build() -> None:
             directory = stage / "projects" / project["slug"]
             directory.mkdir(parents=True)
             (directory / "index.html").write_text(
-                env.get_template("project.html").render(project=project, root="../../"),
+                env.get_template(project.get("detail_template", "project.html")).render(project=project, root="../../"),
                 encoding="utf-8",
             )
         previous = Path(scratch) / "previous"
