@@ -1,7 +1,7 @@
 order = 1
 orbit = { radius = 1.20, focus_zoom = 0.91 }
 name = "VISHUE"
-detail_template = "projects/vishue.html"
+detail_template = "case-reader.html"
 stage = "최종 프로젝트"
 summary = "피부 분석부터 화장품 추천과 AR 시착까지"
 role = "APM · ML Engineer"

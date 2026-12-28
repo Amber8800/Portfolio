@@ -1,0 +1,527 @@
+[
+  {
+    "id": "cover",
+    "title": "창업ON",
+    "aliases": [],
+    "image": "01.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "기술 포트폴리오\n창업ON\n청년·1인 창업자를 위한\n정책·세무 AI\n내 사업에 맞는 지원 정책과 세법 근거를 찾고\n사업계획서 초안까지 작성하는 서비스\n핵심 기여\nLLM 엔지니어링\n정책 RAG·공고 조회·세법 멀티홉 분기 설계\nAWS 배포\n로컬 Compose 서비스를 AWS VPC로 이전\n황호순\nLLM Engineer · AWS 배포\n창업ON 실제 서비스 · 홈 화면",
+    "links": []
+  },
+  {
+    "id": "overview",
+    "title": "프로젝트 개요",
+    "aliases": [],
+    "image": "02.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "프로젝트 개요 창업ON / 황호순\n내 사업에 맞는 근거를 찾고, 신청 준비까지\n여러 기관에 흩어진 공고와 세무 정보를 모아, 청년·1인 창업자가 자기 조건에 맞는 지원사업과 세금 혜택을 확인하도록 기획했습니다.\n목차\n항목을 누르면 이동합니다\n황호순 · LLM Engineer / AWS 배포\n2026.08.31 ‑ 2026.10.15 · SK네트웍스 Family AI Camp 34기 / 팀 FIFO\nLangGraph 전체 구조 03 →\n3차 · 정책·세무 챗봇\n정책 검색과 검색기 비교 04-06 →\n질문 분기와 단계별로 넘길 정보를 손으로 그려 정리했습니다.\n이를 바탕으로 LangGraph에서 정책·공고·세무 경로를 구현했습니다.\n세무 응답과 캐시 검증 07-09 →\n4차 · 검색 고도화·서비스 확장\n검색 방식을 비교하고 사업계획서 작성 기능을 구현했습니다. 사업계획서 작성 서비스 10 →\n로컬 서비스를 AWS VPC로 옮기고 배포를 자동화했습니다.\nAWS 배포와 운영 검증 11 →\n팀 기반 · 데이터 수집·백엔드·UI·OCR\n팀이 수집한 공공 데이터와 사용자 프로필을 챗봇에 연결했습니다.\n회고와 원본 자료 12 →\n3차 저장소 ↗ 4차 저장소 ↗ 목차 02 / 12",
+    "links": [
+      {
+        "href": "#architecture",
+        "label": "LangGraph 전체 구조 03 →",
+        "x": 54.3333,
+        "y": 37.1852,
+        "width": 40.25,
+        "height": 7.4074
+      },
+      {
+        "href": "#policy",
+        "label": "정책 검색과 검색기 비교 04-06 →",
+        "x": 54.3333,
+        "y": 45.037,
+        "width": 40.25,
+        "height": 7.4074
+      },
+      {
+        "href": "#tax",
+        "label": "세무 응답과 캐시 검증 07-09 →",
+        "x": 54.3333,
+        "y": 52.8889,
+        "width": 40.25,
+        "height": 7.4074
+      },
+      {
+        "href": "#plan",
+        "label": "사업계획서 작성 서비스 10 →",
+        "x": 54.3333,
+        "y": 60.7407,
+        "width": 40.25,
+        "height": 7.4074
+      },
+      {
+        "href": "#aws",
+        "label": "AWS 배포와 운영 검증 11 →",
+        "x": 54.3333,
+        "y": 68.5926,
+        "width": 40.25,
+        "height": 7.4074
+      },
+      {
+        "href": "#references",
+        "label": "회고와 원본 자료 12 →",
+        "x": 54.3333,
+        "y": 76.4444,
+        "width": 40.25,
+        "height": 7.4074
+      },
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 86.3333,
+        "y": 93.9259,
+        "width": 2.5833,
+        "height": 3.4074
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-3rd-3Team",
+        "label": "3차 저장소 ↗",
+        "x": 5.4167,
+        "y": 94.3704,
+        "width": 6.5396,
+        "height": 2.8889
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team",
+        "label": "4차 저장소 ↗",
+        "x": 13.7063,
+        "y": 94.3704,
+        "width": 6.5396,
+        "height": 2.8889
+      }
+    ]
+  },
+  {
+    "id": "architecture",
+    "title": "LangGraph 전체 구조",
+    "aliases": [],
+    "image": "03.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "01 LangGraph 전체 구조 창업ON / 황호순\n답변에 필요한 근거에 따라 검색 경로를 나눴습니다\n정책 검색에는 RAG를 기본으로 적용했습니다. 공고의 모집 여부와 마감일은 백엔드 조회만으로 확인할 수 있어 별도 경로로 분리했습니다.\n세액감면 요건은 여러 법령과 조문에 흩어져 있어, 근거가 부족하면 검색어를 바꿔 다시 찾는 멀티홉 검색을 적용했습니다.\n사용자 질문 Initialize Guardrail Contextualize Router\n로드맵\nRoadmap Coach 응답 종료\n정책 검색 공고 조회 세금 질의 · 계산\n질문 의도 판별\nNO YES\n개인화 검색어 계산 필요?\nBackend 공고 결과\n법적 근거 필요\n근거 검색 계산 계획\nHybrid Search\n재검색 직접 계산\nAnswer Context 근거 확인 후 계산\n근거 검증 Calculator\nRRF · Rerank\n근거 기반 답변 계산 결과 → LLM\nLLM Unified Answer 응답 완료\n발표자료 LangGraph 원본 ↗ 구현 상세 ↗ 목차 03 / 12",
+    "links": [
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 86.3333,
+        "y": 93.9259,
+        "width": 2.5833,
+        "height": 3.4074
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Presentation/slides.md",
+        "label": "발표자료 LangGraph 원본 ↗",
+        "x": 5.4167,
+        "y": 94.3704,
+        "width": 13.7771,
+        "height": 2.8889
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/LLM/LANGGRAPH_ARCHITECTURE.md",
+        "label": "구현 상세 ↗",
+        "x": 20.9438,
+        "y": 94.3704,
+        "width": 5.9208,
+        "height": 2.8889
+      }
+    ]
+  },
+  {
+    "id": "policy",
+    "title": "정책 데이터와 검색",
+    "aliases": [],
+    "image": "04.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "02 정책 데이터와 검색 창업ON / 황호순\n지역·업종·목적을 보존해 정책을 검색했습니다\npgvector 의미 검색과 어절·문자 2‑gram 기반 BM25를 결합했습니다. 검색에는 재작성 질의를, 재정렬·답변에는 원래 질문을 사용합니다.\n정책과 공고를 혼동한 사례 · 실제 평가 질문 요약\n“전남 기업도 소량 수출 국제특송비를 지원받을 수 있나요?”\n실패한 정책 질문 10건 중 이 질문을 포함한 3건이 공고로 분류됐습니다. 모집 상태나 일정을 물을 때만 공고를 조회하도록 기준을 고쳤습니다.\n1 2 3 4\n질의 재작성 후보 검색 후보 결합 재정렬·인용\n라우터 1회 호출로 질문 유형과 pgvector 의미 검색과 BM25 정책 ID로 중복 제거 후 RRF로 각 Cohere로 재정렬한 상위 5개를\n검색용 질의를 함께 생성 키워드 검색을 병렬 적용 목록의 순위를 결합 답변 근거로 전달\n데이터가 검색 후보가 되기까지\n팀이 수집한 정책을 정책명·지역·지원대상·지원내용으로 정리해 검색 본문을 만들고, 청크와 출처 ID를 함께 저장했습니다. 원문·개인화 검색에서 같은\n정책이 반복되면 검색 방식별 최고 순위만 RRF에 반영했습니다.\n데이터 수집·전처리 ↗ 검색 개선 기록 ↗ 목차 04 / 12",
+    "links": [
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 86.3333,
+        "y": 93.9259,
+        "width": 2.5833,
+        "height": 3.4074
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Docs/data_collection_preprocessing.md",
+        "label": "데이터 수집·전처리 ↗",
+        "x": 5.4167,
+        "y": 94.3704,
+        "width": 10.376,
+        "height": 2.8889
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Docs/reports/ELASTICSEARCH_REPORT/RETRIEVER_FINAL_REPORT.md",
+        "label": "검색 개선 기록 ↗",
+        "x": 17.5427,
+        "y": 94.3704,
+        "width": 8.075,
+        "height": 2.8889
+      }
+    ]
+  },
+  {
+    "id": "nori-tuning",
+    "title": "Nori 튜닝",
+    "aliases": [],
+    "image": "05.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "02 정책 데이터와 검색 창업ON / 황호순\nNori를 튜닝해 기존 정책 검색의 적중률을 높였습니다\n다른 팀의 발표를 계기로 Elasticsearch를 검토했습니다. 한국어 복합어 검색에 Nori를 적용해 같은 정책 63문항으로 비교했습니다.\n형태소와 복합어 처리\n정책 검색 후보 비교\n복합어를 분해하고 조사·어미·일부 접미사는 검색에서 걸러냈습니다.\n문서 10,892건 · Cohere 재정렬 직후\n부정과 법적 적용 범위에 영향을 주는 품사는 유지했습니다.\nHit@5 개선\n+4.8%p 제목과 본문의 검색어 결합\nNori의 cross_fields로 제목과 본문에 흩어진 검색어를 함께 매칭하고,\n최소 일치 조건을 10~50%로 비교한 뒤 25%를 선택했습니다.\n평가 지표 기본 BM25 튜닝한 Nori\nHit@5 85.7%(54/63) 90.5%(57/63)\n정책 단위 후보 확보\nRecall@5 77.8% 80.2%\n같은 정책의 청크가 후보를 중복 점유하지 않도록 정책 ID로 묶었습니다.\n벡터 검색과 Nori에서 각각 40개를 찾고 RRF 상위 20개를 재정렬했습니다.\n왜 Hit@5인가 답변에 쓰는 정책 후보는 최대 5개입니다. 질문마다 근거가 될 정답 정책을 한 건이라도 확보했는지 Hit@5로 확인했습니다.\n전체 정답 정책 중 얼마나 찾았는지는 Recall@5로, 첫 정답 정책이 얼마나 앞에 나오는지는 MRR로 확인했습니다.\n개발용 63문항은 튜닝과 평가에 함께 사용했습니다.\nNori 튜닝과 평가 기록 ↗ 검색 고도화 보고서 ↗ 재평가와 운영 선택 → 목차 05 / 12",
+    "links": [
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 86.3333,
+        "y": 93.9259,
+        "width": 2.5833,
+        "height": 3.4074
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Docs/reports/ELASTICSEARCH_REPORT/nori_retrieval_improvement_final_report.md",
+        "label": "Nori 튜닝과 평가 기록 ↗",
+        "x": 5.4167,
+        "y": 94.0741,
+        "width": 12.8333,
+        "height": 3.1111
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Docs/reports/ELASTICSEARCH_REPORT/RETRIEVER_FINAL_REPORT.md",
+        "label": "검색 고도화 보고서 ↗",
+        "x": 20.0,
+        "y": 94.0741,
+        "width": 10.0833,
+        "height": 3.1111
+      },
+      {
+        "href": "#retrievers",
+        "label": "재평가와 운영 선택 →",
+        "x": 68.1667,
+        "y": 94.0741,
+        "width": 12.0833,
+        "height": 3.1111
+      }
+    ]
+  },
+  {
+    "id": "retrievers",
+    "title": "정책 검색기 재평가",
+    "aliases": [],
+    "image": "06.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "02 정책 데이터와 검색 창업ON / 황호순\n데이터 추가 후 재평가해 기본 BM25로 돌아갔습니다\n원본 문서가 3,658건 늘어 14,550건이 됐습니다. 새 정책 질문으로 검색기를 다시 비교하고, 추가 튜닝 뒤 세금 대화도 함께 평가했습니다.\n새 문항에서 기본 BM25가 앞섰습니다 추가 실험에서 질의 재작성을 공통 적용했습니다\n정책 최종 인용 Hit@5 Nori의 품사별 점수 가중치는 성능 개선을 확인하지 못해 되돌렸습니다.\n기존 LLM 라우터 호출 한 번으로 질문을 분류하고 검색 질의도 만들었습니다.\n기본 BM25 Elasticsearch Nori\n지역·업종·기간·제외 조건을 남긴 질의는 초기 검색에 사용합니다.\n93.7%(59/63) 90.5%(57/63)\n재정렬과 답변에는 사용자의 원래 질문을 전달합니다.\n최종 비교\n동일한 질의 재작성·벡터 검색·재정렬 설정 / 세금 캐시 OFF / 방식별 1회 실행\n평가 지표 기본 BM25 Elasticsearch Nori BM25\n정책 최종 인용 Hit@5 88.9%(56/63) 88.9%(56/63)\n정책 최종 인용 Recall@5 80.2% 79.4%\n세금 대화 자동 검사 통과율 74.2%(46/62) 64.5%(40/62)\n정책 평균 응답 시간 6.91초 6.06초\n운영 선택 · 정책 Hit@5는 동률이었고, Recall@5가 높고 세금 자동 검사를 6턴 더 통과한 기본 BM25를 적용했습니다.\n최종 인용 Hit@5는 정답을 하나라도 인용한 문항의 비율이고, Recall@5는 문항별 정답 인용 비율의 평균입니다. 세금 검사는 경로·상태·근거 표시를 확인합니다.\n질문 원문은 달랐고 정답 정책 ID는 36개가 겹쳤습니다. 새 문항도 튜닝에 사용했으므로 설정을 고정하고 미사용 문항에서 재검증할 계획입니다.\n새 평가셋 비교 ↗ 최종 A/B 원본 ↗ 목차 06 / 12",
+    "links": [
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 86.3333,
+        "y": 93.9259,
+        "width": 2.5833,
+        "height": 3.4074
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Docs/reports/ELASTICSEARCH_REPORT/holdout250_bm25_vs_elasticsearch_20261001_224034_REPORT.md",
+        "label": "새 평가셋 비교 ↗",
+        "x": 5.4167,
+        "y": 94.0741,
+        "width": 8.9167,
+        "height": 3.1111
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Docs/reports/ELASTICSEARCH_REPORT/holdout250_policy_tax_bm25_vs_elasticsearch_20261002_125639_REPORT.md",
+        "label": "최종 A/B 원본 ↗",
+        "x": 16.0,
+        "y": 94.0741,
+        "width": 8.0833,
+        "height": 3.1111
+      }
+    ]
+  },
+  {
+    "id": "tax",
+    "title": "세액 계산과 법령 확인",
+    "aliases": [],
+    "image": "07.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "03 세무 에이전트와 캐시 창업ON / 황호순\n세액 계산과 법령 확인을 다른 경로로 처리했습니다\n계산은 구조화한 입력으로 계산기를 호출하고, 법령 질문은 답변에 필요한 근거를 단계적으로 모으도록 LangGraph를 설계했습니다.\n세무 질문 + 대화 맥락 + 사용자 프로필 계산 여부와 필요한 입력을 분류\n세액 계산 법령 근거 확인\n“과세표준은 알지만 귀속연도를 모르겠어요.” “내 사업도 청년창업 세액감면 대상인가요?”\n입력 확인 세목·과세표준·귀속연도를 확인합니다. 근거 검색 업종·지역·창업 시점 등을 반영해 법령을 찾습니다.\n도구 호출 필수값이 비면 되묻고, 확보하면 세목별 계산기를 충분성 판단 근거가 부족하면 빠진 조건으로 다시 찾습니다. 검색은\n실행합니다. 최대 3회입니다.\n결과 응답 계산 결과와 전제 조건을 사용자에게 설명합니다. 출처와 상태 확인한 근거를 인용하고, 부족하면 확인 범위를\n안내합니다.\n설명용 예시 · 실제 동작은 질문 유형과 확보한 근거에 따라 달라집니다.\n3차 LangGraph 코드 ↗ 4차 LangGraph 코드 ↗ 목차 07 / 12",
+    "links": [
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 86.3333,
+        "y": 93.9259,
+        "width": 2.5833,
+        "height": 3.4074
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-3rd-3Team/blob/main/LLM/src/rag/graph.py",
+        "label": "3차 LangGraph 코드 ↗",
+        "x": 5.4167,
+        "y": 94.3704,
+        "width": 11.5208,
+        "height": 2.8889
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/LLM/src/rag/graph.py",
+        "label": "4차 LangGraph 코드 ↗",
+        "x": 18.6875,
+        "y": 94.3704,
+        "width": 11.5208,
+        "height": 2.8889
+      }
+    ]
+  },
+  {
+    "id": "cache",
+    "title": "검색과 판정의 재사용",
+    "aliases": [],
+    "image": "08.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "03 세무 에이전트와 캐시 창업ON / 황호순\n반복되는 법령 검색과 근거 판정을 재사용했습니다\n세금 응답이 40초를 넘긴 사례를 분석해 단계별 LLM 근거 판정이 병목임을 확인했습니다. 판정기 교체와 검색·판정 결과의 재사용을 검증했습니다.\n같은 제도를 다른 말로 물어도 필요한 법령은 겹칩니다\n검색어와 근거 청크 ID를 함께 저장했습니다. 같은 법령을 찾는 질문이 들어오면 저장된 근거를 재사용해 검색과 재정렬을 줄였습니다.\n검색 캐시 판정 캐시\n법령 청크 재사용 조건과 근거가 같을 때만 재사용\n나이나 지역 등 세부 조건이 달라도 공통 법령을 찾는 질의는 겹칠 수 질문 유형, 나이·지역·업종·창업일, 이전·현재 근거 ID 등이 판정\n있습니다. 저장한 ID로 현재 문서를 다시 읽습니다. 서명에 들어갑니다. 조건이 다르면 판정을 다시 실행합니다.\n캐시 재사용 기준\n질의 유사도 95% 이상에서 검색 후보를 재사용합니다. 유사 질의의 근거 판정은 유사도가 98% 이상이고 사용자 조건과 근거가 일치할 때 재사용합니다.\n법령 문서가 변경되면 기존 기록을 건너뛰고, 근거가 부족하다는 판정은 6시간까지만 유지합니다. 다음 쪽 성능 비교의 검색 유사도 기준은 92%입니다.\n9월 캐시 구현·평가 기록 ↗ 캐시 설정 코드 ↗ 캐시 구현 코드 ↗ 목차 08 / 12",
+    "links": [
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 86.3333,
+        "y": 93.9259,
+        "width": 2.5833,
+        "height": 3.4074
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Docs/reports/05_TAX_SEMANTIC_CACHE_IMPROVEMENT.md",
+        "label": "9월 캐시 구현·평가 기록 ↗",
+        "x": 5.4167,
+        "y": 94.3704,
+        "width": 12.4281,
+        "height": 2.8889
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/LLM/src/core/config.py",
+        "label": "캐시 설정 코드 ↗",
+        "x": 19.5948,
+        "y": 94.3704,
+        "width": 8.075,
+        "height": 2.8889
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/LLM/src/rag/tax_cache.py",
+        "label": "캐시 구현 코드 ↗",
+        "x": 29.4198,
+        "y": 94.3704,
+        "width": 8.075,
+        "height": 2.8889
+      }
+    ]
+  },
+  {
+    "id": "latency",
+    "title": "캐시 성능 평가",
+    "aliases": [],
+    "image": "09.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "03 세무 에이전트와 캐시 창업ON / 황호순\n캐시를 채운 뒤 평균 응답 시간이 29.6% 줄었습니다\n9월에 세금 상담 31개 시나리오를 두 턴씩 평가했습니다. 캐시를 채운 직후 같은 62턴을 다시 실행해 캐시 도입 전 기록과 비교했습니다.\n실행 조건 턴당 평균 응답 시간 자동 검사 통과율 대안 검증 · 근거 판정기 교체\nTF‑IDF + Linear SVM\n적용 전 17.69초 77.4%(48/62)\n검증 정확도는 67.3%(101/150)로\n목표 90%에 미치지 못했습니다.\n근거가 부족한데도 충분하다고 오판한 비율도\n10.8%(4/37)로 허용 한도 10%를 넘었습니다.\n초기 적재 12.86초 72.6%(45/62)\nCatBoost · 세금 법령 18턴\n재실행 (Warm) 12.46초 77.4%(48/62) 근거 판정기를 CatBoost로 교체하자\n통과율은 77.8%(14/18)에서 22.2%(4/18)로\n줄고, 평균 응답은 12.46초 → 16.49초로 늘었습니다.\n5.23초 (29.6%)\n적용 전 대비 재실행 시 단축 시간\n판정기 교체 실험을 거쳐 LLM 판정을 유지했습니다.\n첫 요청의 단축률은 따로 측정하지 않았습니다\n초기 적재 실행은 29.6% 계산에서 제외했습니다. 새로운 질문은 법령을 찾고 근거를 판정하는 과정이 필요해 반복 질문과 응답 시간이 달라질 수 있습니다.\n자동 검사는 처리 경로와 응답 상태, 근거 표시 등을 확인합니다. 초기 적재와 재실행 사이의 통과 건수 차이에는 LLM 응답 변동도 영향을 줄 수 있습니다.\n62턴 캐시 성능 평가 ↗ CatBoost 판정기 교체 실험 ↗ 목차 09 / 12",
+    "links": [
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 86.3333,
+        "y": 93.9259,
+        "width": 2.5833,
+        "height": 3.4074
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Docs/reports/05_TAX_SEMANTIC_CACHE_IMPROVEMENT.md",
+        "label": "62턴 캐시 성능 평가 ↗",
+        "x": 5.4167,
+        "y": 94.3704,
+        "width": 10.5083,
+        "height": 2.8889
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Docs/reports/REPLACE_JUDGE_MODEL/REPALCE_JUDGE_MODEL_RESULT.md",
+        "label": "CatBoost 판정기 교체 실험 ↗",
+        "x": 17.675,
+        "y": 94.3704,
+        "width": 14.0094,
+        "height": 2.8889
+      }
+    ]
+  },
+  {
+    "id": "plan",
+    "title": "사업계획서 작성 서비스",
+    "aliases": [
+      "service-screen"
+    ],
+    "image": "10.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "04 사업계획서 작성 서비스 창업ON / 황호순\n공고 양식에 맞춰 초안을 쓰고 수정할 수 있게 했습니다\n지원할 공고를 찾은 사용자가 기초 정보와 아이디어를 입력하고, 피드백을 보면서 초안을 보완해 파일로 받을 수 있도록 구현했습니다.\n1 양식 분석과 입력 연결\nPDF·HWPX 양식에서 작성 칸을 추출한 뒤\n이미 입력한 사업 정보를 연결합니다.\n공고 목차도 양식으로 사용할 수 있습니다.\n2 누락 정보 보완과 초안 작성\n정보가 부족한 칸만 화면에서 추가로 묻습니다.\n양식이 없으면 입력한 사업 정보를 바탕으로\n기본 PSST 양식의 13개 항목을 작성합니다.\n3 예비진단과 문서 출력\nAI 예비진단의 항목별 보완점을 보고 수정합니다.\n임시저장과 보관함에서 이어서 편집하고\nPDF·HWPX 문서로 내려받습니다.\n창업ON 실제 서비스 · 사업계획서 기초 정보 입력\n구현 · LLM이 항목별 필요 정보와 누락분을 분석하고 초안을 생성합니다. 출력 코드는 양식의 표와 필드에 내용을 채웁니다.\n테스트 · 누락 항목 재판정, 양식 채우기와 긴 한글 문장 출력, 임시저장·보관 API를 확인합니다.\n사업계획서 API ↗ 문서 출력 테스트 ↗ 누락 정보 보완 테스트 ↗ 목차 10 / 12",
+    "links": [
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 86.3333,
+        "y": 93.9259,
+        "width": 2.5833,
+        "height": 3.4074
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Frontend/tests/businessPlanSupplement.test.mjs",
+        "label": "누락 정보 보완 테스트 ↗",
+        "x": 26.8333,
+        "y": 94.0741,
+        "width": 15.0833,
+        "height": 3.1852
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Backend/api/bizplan.py",
+        "label": "사업계획서 API ↗",
+        "x": 5.4167,
+        "y": 94.3704,
+        "width": 8.601,
+        "height": 2.8889
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/LLM/tests/test_business_plan_documents.py",
+        "label": "문서 출력 테스트 ↗",
+        "x": 15.7677,
+        "y": 94.3704,
+        "width": 9.0333,
+        "height": 2.8889
+      }
+    ]
+  },
+  {
+    "id": "aws",
+    "title": "AWS 배포와 운영 검증",
+    "aliases": [],
+    "image": "11.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "05 AWS 배포와 운영 검증 창업ON / 황호순\n로컬에서 구동하던 서비스를 AWS VPC로 이전했습니다\n팀의 Docker Compose 구성을 바탕으로 앱과 데이터 서버를 분리하고, AWS 배포와 복원 절차를 검증했습니다.\n로컬 AWS\nDocker Compose · 단일 호스트 VPC · 퍼블릭 / 프라이빗 서브넷\n퍼블릭 서브넷 프라이빗 서브넷\n프런트엔드 백엔드 LLM Amazon S3\nApp EC2 Data EC2\nPostgreSQL 백업\nPostgreSQL · pgvector Elasticsearch 프런트엔드(nginx) · 백엔드 · LLM PostgreSQL · pgvector\n서비스별 이미지로 구성한 컨테이너가 내부 네트워크로 통신 외부 요청은 App EC2의 HTTPS로 받고, PostgreSQL은 App EC2에서 접근하도록 구성\n배포와 운영 검증\n이미지 빌드와 배포 재색인 중 검색 백업과 복원\nGitHub Actions에서 빌드해 GHCR에 게시하고, 새 검색 상태를 준비한 뒤 교체하도록 구현했습니다. DB 덤프를 매일 S3에 저장하도록 구성했습니다.\nApp EC2는 이미지를 내려받아 띄웠습니다. 재색인 중에도 기존 검색으로 상담이 정상 동작하는지 수동 백업을 별도 DB에 복원해 테이블과 행의\n부하 검증에서 메모리 부족에 따른 재시작은 0건이었습니다. 확인했습니다. 내용을 확인했습니다.\n후속 운영 검증 예약 백업과 배포·데이터 수집이 겹칠 때 백업과 서비스가 정상 동작하는지 확인합니다.\nAWS 운영 검증 보고서 ↗ 배포 가이드 ↗ 로컬 Compose 구성 ↗ 목차 11 / 12",
+    "links": [
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 86.3333,
+        "y": 93.9259,
+        "width": 2.5833,
+        "height": 3.4074
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Docs/reports/AWS_CHAPTER1_ISSUE_VERIFICATION_REPORT_20261006.md",
+        "label": "AWS 운영 검증 보고서 ↗",
+        "x": 5.4167,
+        "y": 94.3704,
+        "width": 11.5552,
+        "height": 2.8889
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Docs/AWS_DEPLOY_GUIDE.md",
+        "label": "배포 가이드 ↗",
+        "x": 18.7219,
+        "y": 94.3704,
+        "width": 6.8792,
+        "height": 2.8889
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/docker-compose.yml",
+        "label": "로컬 Compose 구성 ↗",
+        "x": 27.3333,
+        "y": 94.3704,
+        "width": 11.4167,
+        "height": 2.8889
+      }
+    ]
+  },
+  {
+    "id": "references",
+    "title": "회고와 원본 자료",
+    "aliases": [],
+    "image": "12.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "회고와 원본 자료 창업ON / 황호순\n검색부터 AWS 운영까지 검증한 기술 선택\n창업ON에서 정책 검색기를 선택하고 세무 응답을 개선한 과정과 AWS 배포·복원 결과를 정리했습니다.\n구현과 평가 원본\n구현과 검증 결과\n정책 검색 · 기본 BM25\n3차 저장소 · 정책·세무 챗봇 ↗\n최종 비교에서 정책 인용 적중률이 같고 세금 자동 검사\n통과율이 더 높았던 기본 BM25를 운영에 적용했습니다. 4차 저장소 · 서비스 확장 ↗\n세무 응답 · 멀티홉과 캐시 3차 발표자료 · Slidev 원본 ↗\n법령 근거를 다시 찾는 멀티홉과 LLM 판정을 유지했습니다.\n4차 발표자료 · Slidev 원본 ↗\n캐시 적재 후 반복 평가에서 평균 응답 시간이 29.6% 줄었습니다.\n정책 검색기 비교 보고서 ↗\nAWS 배포 · 앱과 데이터 분리\n팀의 로컬 구성을 AWS VPC로 옮기고 배포를 자동화했습니다.\n세무 캐시 실험 보고서 ↗\nS3의 백업을 별도 DB에 복원해 테이블과 행을 확인했습니다.\nAWS 운영 검증 보고서 ↗\n황호순 GitHub ↗ 목차 12 / 12",
+    "links": [
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-3rd-3Team",
+        "label": "3차 저장소 · 정책·세무 챗봇 ↗",
+        "x": 52.6667,
+        "y": 36.8889,
+        "width": 41.8333,
+        "height": 6.5185
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team",
+        "label": "4차 저장소 · 서비스 확장 ↗",
+        "x": 52.6667,
+        "y": 43.7037,
+        "width": 41.8333,
+        "height": 6.5185
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-3rd-3Team/blob/main/Presentation/slides.md",
+        "label": "3차 발표자료 · Slidev 원본 ↗",
+        "x": 52.6667,
+        "y": 50.5185,
+        "width": 41.8333,
+        "height": 6.5185
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Presentation/slides.md",
+        "label": "4차 발표자료 · Slidev 원본 ↗",
+        "x": 52.6667,
+        "y": 57.3333,
+        "width": 41.8333,
+        "height": 6.5185
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Docs/reports/ELASTICSEARCH_REPORT/RETRIEVER_FINAL_REPORT.md",
+        "label": "정책 검색기 비교 보고서 ↗",
+        "x": 52.6667,
+        "y": 64.1481,
+        "width": 41.8333,
+        "height": 6.5185
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Docs/reports/05_TAX_SEMANTIC_CACHE_IMPROVEMENT.md",
+        "label": "세무 캐시 실험 보고서 ↗",
+        "x": 52.6667,
+        "y": 70.963,
+        "width": 41.8333,
+        "height": 6.5185
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-4th-3Team/blob/main/Docs/reports/AWS_CHAPTER1_ISSUE_VERIFICATION_REPORT_20261006.md",
+        "label": "AWS 운영 검증 보고서 ↗",
+        "x": 52.6667,
+        "y": 77.7778,
+        "width": 41.8333,
+        "height": 6.5185
+      },
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 86.3333,
+        "y": 93.9259,
+        "width": 2.5833,
+        "height": 3.4074
+      },
+      {
+        "href": "https://github.com/Amber8800",
+        "label": "황호순 GitHub ↗",
+        "x": 5.4167,
+        "y": 94.3704,
+        "width": 8.6133,
+        "height": 2.8889
+      }
+    ]
+  }
+]

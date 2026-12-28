@@ -1,0 +1,324 @@
+[
+  {
+    "id": "cover",
+    "title": "Doeep",
+    "aliases": [
+      "service-screen"
+    ],
+    "image": "01.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "기술 포트폴리오\n기부자 관리\n명단을 올리면 위험군이 보입니다\nDoeep\n정기후원자 이탈 예측 및\n리텐션 대시보드\n비영리단체 담당자가 먼저 연락할\n후원자를 찾는 데 쓰는 도구입니다.\n위험군 라벨은 과거 기부자의 최근 1년 미기부 응답입니다.\n후원 중단을 추적할 수 없어 설문을 대리 지표로 삼았습니다.\n실제 팀 데모 화면 · 업로드 후 예측 결과와 추천 채널\n황호순\n팀 PM · 데이터 전처리 · 모델 학습\n2026.07.21 - 08.06 / 5인 팀 프로젝트\nDOEEP / 황호순 GitHub 저장소 팀 시연 영상 01 / 08",
+    "links": [
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team",
+        "label": "GitHub 저장소",
+        "x": 19.3,
+        "y": 93.6889,
+        "width": 7.1737,
+        "height": 2.9333
+      },
+      {
+        "href": "https://youtu.be/R0wtvuNXRWg",
+        "label": "팀 시연 영상",
+        "x": 28.6737,
+        "y": 93.6889,
+        "width": 6.0883,
+        "height": 2.9333
+      }
+    ]
+  },
+  {
+    "id": "overview",
+    "title": "프로젝트 개요",
+    "aliases": [],
+    "image": "02.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "프로젝트 개요 두잎 / 기술 포트폴리오\n후원 담당자가 먼저 연락할 사람을 찾습니다\n후원자 명단을 올리면 위험군과 연락 경로가 표시되고, 담당자는 메시지 초안을 검토할 수 있습니다.\n목차\n주요 기여\n03–04 설문 라벨과 학습 입력\n기빙코리아 설문 전처리와 분류 모델 학습·비교를 맡고,\n모델 선택 근거와 검증 결과를 문서로 정리했습니다.\n팀 PM으로 Jira에서 일정을 관리하고 Git 가이드를 작성했습니다. 05–06 모델 선택과 평가 결과\n07 팀 서비스의 처리 흐름\n팀이 구현한 기능\n팀원들은 배치 예측 API, 기부자 관리, 집단별 통계·솔루션,\n08 다음 검증과 프로젝트 근거\n인증·이력 저장, Bedrock 메시지 초안을 서비스에 연결했습니다.\nDOEEP / 황호순 팀 역할 및 개발 일정 02 / 08",
+    "links": [
+      {
+        "href": "#labels",
+        "label": "03–04 설문 라벨과 학습 입력",
+        "x": 59.7,
+        "y": 39.6444,
+        "width": 35.1,
+        "height": 10.6667
+      },
+      {
+        "href": "#models",
+        "label": "05–06 모델 선택과 평가 결과",
+        "x": 59.7,
+        "y": 50.4889,
+        "width": 35.1,
+        "height": 10.6667
+      },
+      {
+        "href": "#service",
+        "label": "07 팀 서비스의 처리 흐름",
+        "x": 59.7,
+        "y": 61.3333,
+        "width": 35.1,
+        "height": 10.6667
+      },
+      {
+        "href": "#references",
+        "label": "08 다음 검증과 프로젝트 근거",
+        "x": 59.7,
+        "y": 72.1778,
+        "width": 35.1,
+        "height": 10.6667
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team#담당-파트",
+        "label": "팀 역할 및 개발 일정",
+        "x": 19.3,
+        "y": 93.6889,
+        "width": 9.9766,
+        "height": 2.9333
+      }
+    ]
+  },
+  {
+    "id": "labels",
+    "title": "설문 라벨",
+    "aliases": [],
+    "image": "03.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "데이터 · 라벨 두잎 / 기술 포트폴리오\n최근 1년 미기부를 위험군 라벨로 정의했습니다\n기빙코리아 2024·GK2022 개인기부자 조사에서 2021년과 2023년의 기부 경험 응답을 활용했습니다.\n설문 응답을 이진 라벨로 변환\n학습 대상 선별\n5,000 0 비위험군 최근 1년 동안 기부한 응답\n원본 응답\n1 위험군 과거 기부 경험이 있으나 최근 1년간 기부하지 않은 응답\n4,514\n모델링 응답\n라벨이 가리키는 범위\n최근 기부 3,023건 · 위험군 1,491건 동일 후원자를 여러 시점에 추적한 자료가 없어, 설문 응답을 후원 중단\n분석 범위 외 응답 486건 제외 위험의 대리 지표로 사용했습니다.\nDOEEP / 황호순 데이터 전처리 결과서 목차 03 / 08",
+    "links": [
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 83.8,
+        "y": 93.5111,
+        "width": 3.3,
+        "height": 3.3778
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team/blob/main/data/01_%EB%8D%B0%EC%9D%B4%ED%84%B0_%EC%A0%84%EC%B2%98%EB%A6%AC_%EA%B2%B0%EA%B3%BC%EC%84%9C.md",
+        "label": "데이터 전처리 결과서",
+        "x": 19.3,
+        "y": 93.6889,
+        "width": 10.2883,
+        "height": 2.9333
+      }
+    ]
+  },
+  {
+    "id": "features",
+    "title": "변수와 전처리",
+    "aliases": [],
+    "image": "04.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "데이터 · 전처리 두잎 / 기술 포트폴리오\n기부 맥락을 설명하는 변수 27개를 남겼습니다\n설문 307개 열 중 인구통계와 기부 맥락을 담은 요약 변수를 남겼습니다.\n라벨 누출을 막기 위해 기부여부 열을, 중복을 줄이기 위해 요약 변수와 겹치는 세부 문항을 제외했습니다.\n10개 12개 4개 1개\n인구통계·배경 기부 정보 습득 경로 기부 인식·행동 소득 파생 특성\n대상 학습 데이터 변환 선택 이유\n기부 정보 습득 경로 복수응답을 경로별 0·1로 변환 여러 경로에 대한 응답을 함께 보존\n응답 소득 원·만원 혼재를 보정하고 log1p 적용 단위를 통일하고 큰 값의 영향을 완화\n결측·특수 코드 4개 문항에서 유효 응답 분포로 대체 한 가지 값으로 채울 때 생기는 쏠림을 줄임\n조사별 구조적 결측이 있었고, 결측을 채울 때 쓴 응답 분포는 학습·테스트 분리 전에 추정했습니다.\n검증 한계\n테스트 응답이 전처리에 반영돼 새 데이터에서의 성능을 낙관적으로 추정했을 수 있습니다.\nDOEEP / 황호순 전처리 결과서 전처리 코드 커밋 최종 입력 스키마 목차 04 / 08",
+    "links": [
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 83.8,
+        "y": 93.5111,
+        "width": 3.3,
+        "height": 3.3778
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team/blob/main/data/01_%EB%8D%B0%EC%9D%B4%ED%84%B0_%EC%A0%84%EC%B2%98%EB%A6%AC_%EA%B2%B0%EA%B3%BC%EC%84%9C.md",
+        "label": "전처리 결과서",
+        "x": 19.3,
+        "y": 93.6889,
+        "width": 6.7691,
+        "height": 2.9333
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team/commit/e060438f7e76b51d36869937d4ab9f06fb595e33",
+        "label": "전처리 코드 커밋",
+        "x": 28.2691,
+        "y": 93.6889,
+        "width": 8.1883,
+        "height": 2.9333
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team/blob/main/data/03_%EB%AA%A8%EB%8D%B8_%EB%A9%94%ED%83%80%EB%8D%B0%EC%9D%B4%ED%84%B0.md",
+        "label": "최종 입력 스키마",
+        "x": 38.6574,
+        "y": 93.6889,
+        "width": 8.1883,
+        "height": 2.9333
+      }
+    ]
+  },
+  {
+    "id": "models",
+    "title": "모델 선택",
+    "aliases": [],
+    "image": "05.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "모델 · 비교 실험 두잎 / 기술 포트폴리오\n위험군 재현율을 우선해 XGBoost를 선택했습니다\n이탈 위험을 놓쳐 먼저 연락할 기회를 잃는 비용이 비위험군을 추가로 확인하는 부담보다 크다고 판단했습니다.\nML 5종은 같은 층화 분할에서 비교했습니다. 학습 3,611건 · 테스트 903건 · 시드 88\n비교 모델 전체 정확도 위험군 재현율\nXGBoost 튜닝\nRandom Forest 66% 55%\n20개 조합을 5겹 층화 교차검증하고\nMacro F1로 골랐습니다. 위험군\nLogistic Regression 61% 56%\n가중치는 약 2.03입니다.\nGradient Boosting 69% 18%\n탐지와 오분류의 차이\nXGBoost v2 62% 64% Gradient Boosting 대비 · 같은 테스트 903건\n+137건 +198건\nCatBoost 64% 54%\n더 찾아낸 위험군 잘못 표시한 비위험군\n재현율은 위험 라벨 중 찾아낸 비율입니다. 표의 수치는 정수 %로 반올림했습니다.\nGradient Boosting 대비 재현율은 약 46%p 높고 정확도는 약 7%p 낮았습니다.\nDOEEP / 황호순 모델 학습결과서 비교 모델 혼동행렬 최종 모델 저장 커밋 목차 05 / 08",
+    "links": [
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 83.8,
+        "y": 93.5111,
+        "width": 3.3,
+        "height": 3.3778
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team/blob/main/data/02_%EB%AA%A8%EB%8D%B8_%ED%95%99%EC%8A%B5%EA%B2%B0%EA%B3%BC%EC%84%9C.md",
+        "label": "모델 학습결과서",
+        "x": 19.3,
+        "y": 93.6889,
+        "width": 7.8191,
+        "height": 2.9333
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team/blob/main/data/02_model_training_assets/gradient_boosting_confusion_matrix.svg",
+        "label": "비교 모델 혼동행렬",
+        "x": 29.3191,
+        "y": 93.6889,
+        "width": 9.2383,
+        "height": 2.9333
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team/commit/cebd49b507136c72342a8f8d306dcad5c63f6ab7",
+        "label": "최종 모델 저장 커밋",
+        "x": 40.7574,
+        "y": 93.6889,
+        "width": 9.6074,
+        "height": 2.9333
+      }
+    ]
+  },
+  {
+    "id": "validation",
+    "title": "검증 결과",
+    "aliases": [],
+    "image": "06.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "모델 · 검증 결과 두잎 / 기술 포트폴리오\n위험군 298건 중 191건을 찾아냈습니다\n저장된 XGBoost v2를 설문 테스트셋 903건에 적용한 결과입니다. 이진 판정 기준은 0.48입니다.\n실제 라벨과 모델 예측 · 건\n위험군 재현율\n비위험 예측 위험 예측\n64.09%\n실제 비위험 370 235\n탐지 191건 / 놓친 위험군 107건\n실제 위험군 107 191\n위험으로 표시한 426건 중 235건은 설문상 비위험군이었습니다.\n운영에서는 명단 확인에 시간이 들고 불필요한 연락이 갈 수 있습니다.\n44.84% 62.13%\n위험군 정밀도 전체 정확도 Macro F1 0.6058 · ROC-AUC 0.6748\n0.48은 수동 지정값이며 별도 검증셋에서의 최적화 근거는 기록되지 않았습니다.\n모델별 지표와 혼동행렬은 실험 문서와 모델 히스토리 화면에 정리했습니다.\nDOEEP / 황호순 최종 모델 메타데이터 목차 06 / 08",
+    "links": [
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 83.8,
+        "y": 93.5111,
+        "width": 3.3,
+        "height": 3.3778
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team/blob/main/data/03_%EB%AA%A8%EB%8D%B8_%EB%A9%94%ED%83%80%EB%8D%B0%EC%9D%B4%ED%84%B0.md",
+        "label": "최종 모델 메타데이터",
+        "x": 19.3,
+        "y": 93.6889,
+        "width": 10.2883,
+        "height": 2.9333
+      }
+    ]
+  },
+  {
+    "id": "service",
+    "title": "서비스 처리 흐름",
+    "aliases": [],
+    "image": "07.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "팀 구현 · 서비스 흐름 두잎 / 기술 포트폴리오\n예측 점수가 연락 준비로 이어지는 방식\n팀은 제가 학습한 모델을 배치 예측 API에 연결해 담당자 화면에 위험군과 다음 조치를 표시했습니다.\n1 2 3 4\n명단 입력 입력 검증·변환 위험도 산출 연락 준비\nReact FastAPI · pandas XGBoost v2 Bedrock · Firestore\nCSV·Excel 업로드 열 이름 매핑 · 27개 순서 정렬 위험 점수 · 구간 · 추천 채널 초안 검토 · 조치 이력 기록\n점수를 업무 우선순위로 변환 팀의 Bedrock 초안 생성\n안정 35% 미만 · 주의 35% 이상 55% 미만 · 고위험 55% 이상 위험도·권장 채널·프로필을 받아 SMS와 이메일 초안을 JSON으로\n반환합니다. 전화번호·이메일 주소는 입력에서 제외했습니다.\n추천 채널은 설문에서 선택한 첫 경로입니다. 선택 경로가\n없으면 단체 직접 제공 경로를 사용합니다.\n담당자가 초안을 검토하며, 발송은 데모에서 시뮬레이션했습니다.\nDOEEP / 황호순 입력 전처리 예측 API 구현 Bedrock 초안 코드 목차 07 / 08",
+    "links": [
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 83.8,
+        "y": 93.5111,
+        "width": 3.3,
+        "height": 3.3778
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team/blob/main/ml-backend/app/services/preprocess.py",
+        "label": "입력 전처리",
+        "x": 19.3,
+        "y": 93.6889,
+        "width": 5.7191,
+        "height": 2.9333
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team/blob/main/ml-backend/app/services/predict.py",
+        "label": "예측 API 구현",
+        "x": 27.2191,
+        "y": 93.6889,
+        "width": 6.7481,
+        "height": 2.9333
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team/blob/main/ml-backend/app/services/bedrock_copy.py",
+        "label": "Bedrock 초안 코드",
+        "x": 36.1673,
+        "y": 93.6889,
+        "width": 9.1004,
+        "height": 2.9333
+      }
+    ]
+  },
+  {
+    "id": "references",
+    "title": "후속 검증과 프로젝트 근거",
+    "aliases": [],
+    "image": "08.webp",
+    "width": 2560,
+    "height": 1440,
+    "text": "검증 범위 · 근거 두잎 / 기술 포트폴리오\n실제 후원 이력에서 다시 검증할 질문\n현재 결과는 설문 기반 오프라인 평가입니다. 실제 후원 중단과 연락 조치의 효과는 후속 검증 항목입니다.\n후원 이력으로 라벨 만들기\n프로젝트 근거\n월별 납부·중단 기록으로 관측 기간과 이후 판정 기간을 정의하고, 과거\nGitHub 저장소와 역할표\n데이터로 학습해 이후 기간에 평가합니다.\n데이터 전처리 결과서\n같은 조건에서 후보 비교하기\n모델 학습결과서\n같은 분할에서 결측 처리와 모델을 비교합니다. 전처리 통계는 학습 최종 모델 메타데이터\n데이터에서 추정하고, 검증셋에서 업무 처리량에 맞춰 임계값을 정합니다.\n팀 시연 영상\n연락 효과와 운영 비용 확인하기\n연락군과 비교군의 재후원율을 비교합니다. 담당자의 명단 확인 시간과 발송\n참고 실험 · MLP\n후 수신 거부율도 기록합니다.\n별도 테스트 분할 903건(시드 42)에서 위험군\n재현율은 67.45%였습니다.\nDOEEP / 황호순 목차 08 / 08",
+    "links": [
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team",
+        "label": "GitHub 저장소와 역할표",
+        "x": 64.7,
+        "y": 40.1778,
+        "width": 28.2,
+        "height": 5.3333
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team/blob/main/data/01_%EB%8D%B0%EC%9D%B4%ED%84%B0_%EC%A0%84%EC%B2%98%EB%A6%AC_%EA%B2%B0%EA%B3%BC%EC%84%9C.md",
+        "label": "데이터 전처리 결과서",
+        "x": 64.7,
+        "y": 45.6889,
+        "width": 28.2,
+        "height": 5.3333
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team/blob/main/data/02_%EB%AA%A8%EB%8D%B8_%ED%95%99%EC%8A%B5%EA%B2%B0%EA%B3%BC%EC%84%9C.md",
+        "label": "모델 학습결과서",
+        "x": 64.7,
+        "y": 51.2,
+        "width": 28.2,
+        "height": 5.3333
+      },
+      {
+        "href": "https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN34-2nd-6Team/blob/main/data/03_%EB%AA%A8%EB%8D%B8_%EB%A9%94%ED%83%80%EB%8D%B0%EC%9D%B4%ED%84%B0.md",
+        "label": "최종 모델 메타데이터",
+        "x": 64.7,
+        "y": 56.7111,
+        "width": 28.2,
+        "height": 5.3333
+      },
+      {
+        "href": "https://youtu.be/R0wtvuNXRWg",
+        "label": "팀 시연 영상",
+        "x": 64.7,
+        "y": 62.2222,
+        "width": 28.2,
+        "height": 5.3333
+      },
+      {
+        "href": "#overview",
+        "label": "목차",
+        "x": 83.8,
+        "y": 93.5111,
+        "width": 3.3,
+        "height": 3.3778
+      }
+    ]
+  }
+]

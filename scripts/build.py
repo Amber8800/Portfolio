@@ -1,5 +1,6 @@
 """Build the portfolio from its project records, templates, and local assets."""
 
+import json
 import math
 import random
 import shutil
@@ -75,6 +76,7 @@ def load_projects() -> list[dict]:
 def versioned_assets(directory: Path, projects: list[dict]) -> dict[str, str]:
     paths = [*directory.glob("css/*.css"), *directory.glob("js/*.js")]
     paths.extend(directory / "bridge" / f"{project['slug']}.webp" for project in projects)
+    paths.extend(directory.glob("projects/*/pages/*.webp"))
     urls = {}
     for path in paths:
         name = path.relative_to(directory).as_posix()
@@ -108,8 +110,13 @@ def build() -> None:
         for project in projects:
             directory = stage / "projects" / project["slug"]
             directory.mkdir(parents=True)
+            template = project.get("detail_template", "project.html")
+            pages = []
+            if template == "case-reader.html":
+                portfolio = ROOT / "content/portfolios" / f"{project['slug']}.json"
+                pages = json.loads(portfolio.read_text(encoding="utf-8"))
             (directory / "index.html").write_text(
-                env.get_template(project.get("detail_template", "project.html")).render(project=project, root="../../"),
+                env.get_template(template).render(project=project, pages=pages, root="../../"),
                 encoding="utf-8",
             )
         previous = Path(scratch) / "previous"
