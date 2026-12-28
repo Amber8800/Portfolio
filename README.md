@@ -8,7 +8,7 @@
 
 세 프로젝트 모두 `간단 요약`을 누르면 함교 위에 기존 프로젝트 브리핑이 열립니다. `프로젝트 상세 보기`를 누르면 홀로그램이 제자리에서 꺼지고 함교 창밖의 별빛이 웜홀 쪽으로 휘었다가 길게 뻗습니다. 입구에 닿는 순간 화면이 밝아지고 빛이 걷히면서 프로젝트의 첫 페이지가 나타납니다.
 
-본문은 PDF 순서대로 VISHUE 14쪽, 창업ON 11쪽, 두잎 8쪽입니다. 이전·다음 버튼, 좌우 방향키 또는 목차로 이동합니다. 연출 중에는 돌아가기 버튼이나 Esc를, 상세 페이지에서는 상단의 함교 복귀 링크를 사용할 수 있습니다.
+상세 보기는 원본 PDF 페이지를 한 장씩 보여줍니다. VISHUE 15쪽, 창업ON 12쪽, 두잎 8쪽입니다. 이전·다음 버튼, 좌우 방향키 또는 목차로 이동합니다. 작은 화면에서는 확대 버튼을 누르고 문서를 드래그하거나 스크롤할 수 있습니다. 연출 중에는 돌아가기 버튼이나 Esc를, 상세 페이지에서는 상단의 함교 복귀 링크를 사용할 수 있습니다.
 
 ## 로컬 실행
 
@@ -27,7 +27,7 @@ uv run --locked python -m http.server 4173 --bind 127.0.0.1 --directory dist
 ## 콘텐츠 수정
 
 - `content/profile.toml`에서 이름, 직무와 GitHub를 편집합니다.
-- `content/projects/*.toml`에서 프로젝트 소개, 역할과 브리핑을 편집합니다. 각 PDF 기반 상세 페이지는 `templates/projects/<slug>.html`에서 편집합니다. 공통 뷰어는 `templates/case-reader.html`, `assets/css/case-reader.css`, `assets/js/case-pagination.js`에 있습니다.
+- `content/projects/*.toml`에서 프로젝트 소개, 역할과 브리핑을 편집합니다. 상세 보기 원본을 갱신하려면 Poppler의 `pdftoppm`과 Python 패키지 `pdfplumber`, `pypdf`, `Pillow`가 있는 환경에서 `python scripts/render_portfolio.py <slug> "<원본 PDF>"`를 실행합니다. 이 명령은 페이지 이미지와 글·링크 정보를 함께 갱신합니다. 사이트 빌드는 생성된 파일을 사용합니다.
 - 실제 서비스 화면과 로고는 `assets/projects/<slug>/`에 둡니다. TOML의 `media`에서 원본의 크기, 대체 텍스트, 캡션, 출처를 지정합니다. 화면 또는 로고가 없을 때는 해당 키를 생략하면 그 영역이 접힙니다.
 - 각 프로젝트 TOML의 `orbit.radius`는 홀로그램 속 궤도 반경이고, `orbit.focus_zoom`은 카메라 도착 시 행성의 배율입니다. 함교·우주·행성 텍스처는 `assets/bridge/`, 항로는 `templates/components/routes.svg`에 있습니다. 첫 화면의 좌표는 `scripts/build.py`에서 계산합니다. 이동할 때는 `assets/css/bridge.css`에서 같은 카메라 거리와 시선으로 HTML 행성, 항성, SVG 궤도를 함께 투영합니다. 대기 중의 표면 자전, 별 흐름과 링은 모션 버튼으로 함께 멈출 수 있습니다.
 

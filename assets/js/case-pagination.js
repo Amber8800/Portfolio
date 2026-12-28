@@ -5,6 +5,7 @@
   const previous = pager.querySelector("[data-previous]");
   const next = pager.querySelector("[data-next]");
   const number = pager.querySelector(".case-page-number");
+  const zoom = document.querySelector("[data-zoom]");
   let current = -1;
 
   function indexFromHash(hash) {
@@ -20,7 +21,7 @@
     previous.setAttribute("aria-disabled", String(index === 0));
     next.setAttribute("aria-disabled", String(index === pages.length - 1));
     number.textContent = `${index + 1} / ${pages.length}`;
-    reader.scrollTop = 0;
+    reader.scrollTo(0, 0);
     if (focusHeading) {
       const heading = pages[index].querySelector("h1, h2");
       heading.tabIndex = -1;
@@ -41,6 +42,11 @@
 
   previous.addEventListener("click", () => goToPage(current - 1));
   next.addEventListener("click", () => goToPage(current + 1));
+  zoom.addEventListener("click", () => {
+    const enlarged = reader.toggleAttribute("data-zoomed");
+    zoom.setAttribute("aria-pressed", String(enlarged));
+    reader.scrollTo(0, 0);
+  });
   document.addEventListener("click", event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
@@ -52,7 +58,7 @@
   });
   document.addEventListener("keydown", event => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-        event.target.closest?.("input, textarea, select, [contenteditable], .case-table") ||
+        event.target.closest?.("input, textarea, select, [contenteditable]") ||
         !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
     event.preventDefault();
     goToPage(current + (event.key === "ArrowRight" ? 1 : -1));
@@ -61,5 +67,6 @@
 
   document.body.classList.add("is-paginated");
   pager.hidden = false;
+  zoom.hidden = false;
   showPage(Math.max(0, indexFromHash(location.hash)));
 })();

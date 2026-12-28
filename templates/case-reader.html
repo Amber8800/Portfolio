@@ -28,7 +28,8 @@
     <a class="case-return" href="{{ root }}?project={{ project.slug }}"><span aria-hidden="true">←</span> 함교로 돌아가기</a>
     <nav class="case-top-links" aria-label="포트폴리오 탐색">
       <a href="#overview">목차</a>
-      <a class="case-repo" href="{{ repo }}">팀 저장소 <span aria-hidden="true">↗</span></a>
+      <a class="case-repo" href="{{ repo }}">팀 저장소</a>
+      <button type="button" data-zoom aria-controls="main" aria-pressed="false" hidden>확대</button>
     </nav>
   </div>
 </header>
@@ -37,7 +38,27 @@
 {% block content %}
 <main id="main" class="case-reader" tabindex="-1">
   <article aria-label="{{ project.name }} 기술 포트폴리오">
-    {% block pages %}{% endblock %}
+    {% for page in pages %}
+    <section id="{{ page.id }}" class="case-sheet" data-case-page aria-labelledby="{{ page.id }}-title"
+             style="--page-ratio: {{ page.width }} / {{ page.height }}">
+      {% for alias in page.aliases %}<span id="{{ alias }}"></span>{% endfor %}
+      {% if loop.first %}
+      <h1 class="sr-only" id="{{ page.id }}-title">{{ page.title }}</h1>
+      {% else %}
+      <h2 class="sr-only" id="{{ page.id }}-title">{{ page.title }}</h2>
+      {% endif %}
+      <p class="sr-only">{{ page.text }}</p>
+      <img src="{{ root }}{{ assets['projects/' ~ project.slug ~ '/pages/' ~ page.image] }}" alt=""
+           width="{{ page.width }}" height="{{ page.height }}" decoding="async"
+           {% if not loop.first %}loading="lazy"{% endif %}>
+      {% for link in page.links %}
+      <a class="case-pdf-link" href="{{ link.href }}"
+         style="left: {{ link.x }}%; top: {{ link.y }}%; width: {{ link.width }}%; height: {{ link.height }}%">
+        <span class="sr-only">{{ link.label }}</span>
+      </a>
+      {% endfor %}
+    </section>
+    {% endfor %}
   </article>
 </main>
 {% endblock %}
